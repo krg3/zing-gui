@@ -1,0 +1,29 @@
+.TH zing-gui-defaults 5 "March 2026" "" "zing-gui Manual"
+.SH NAME
+fzdefaults.xml \- Default options for zing-gui
+.SH SYNOPSIS
+.B /etc/zing-gui/fzdefaults.xml
+.br
+.B  ~/.config/zing-gui/fzdefaults.xml
+.SH DESCRIPTION
+This configuration file can be used to specify some system\(hywide default options for zing-gui:
+.IP \(bu
+Location of user's settings directory
+.IP \(bu
+Predefined list of Sitemanager entries
+.IP \(bu
+Kiosk mode to prevent zing-gui from saving any passwords
+.IP \(bu
+Disabling of update check capablity
+.P
+Please search for the file
+.B fzdefaults.xml.example
+for further information. It is often found in the /usr/share/zing-gui/docs directory.
+.SH SUPPORT
+Report zing-gui issues at https://github.com/krg3/zing-gui/issues.
+.SH COPYRIGHT
+Copyright (C) 2004\-2026  Tim Kosse
+.P
+zing-gui is distributed under the terms of the GNU General Public License version 3 or later.
+.SH "SEE ALSO"
+zing-gui(1)

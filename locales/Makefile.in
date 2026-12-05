@@ -217,12 +217,12 @@ LIPO = @LIPO@
 LN_S = @LN_S@
 LTLIBOBJS = @LTLIBOBJS@
 LT_SYS_LIBRARY_PATH = @LT_SYS_LIBRARY_PATH@
+MAINT = @MAINT@
 MAKEINFO = @MAKEINFO@
 MANIFEST_TOOL = @MANIFEST_TOOL@
 MKDIR_P = @MKDIR_P@
 NM = @NM@
 NMEDIT = @NMEDIT@
-NSIS_64BIT = @NSIS_64BIT@
 OBJCXX = @OBJCXX@
 OBJCXXDEPMODE = @OBJCXXDEPMODE@
 OBJCXXFLAGS = @OBJCXXFLAGS@
@@ -358,11 +358,11 @@ XGETTEXT = @xgettext@
 XGETTEXT_ARGS = -C -k_ -kfztranslate:1,1t -kfztranslate:1,2,3t -kfztranslate_mark:1,1t -kfztranslate_mark:1,2,3t -kwxPLURAL:1,2 -s -j -c@translator --msgid-bugs-address='https://trac.filezilla-project.org/'
 
 # on the Mac copy the .mo files into the application bundle
-@MACAPPBUNDLE_TRUE@noinst_DATA = $(top_builddir)/FileZilla.app/Contents/SharedSupport/locales
+@MACAPPBUNDLE_TRUE@noinst_DATA = $(top_builddir)/zing-gui.app/Contents/SharedSupport/locales
 all: all-am
 
 .SUFFIXES:
-$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
+$(srcdir)/Makefile.in: @MAINTAINER_MODE_TRUE@ $(srcdir)/Makefile.am  $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
 	    *$$dep*) \
@@ -386,9 +386,9 @@ Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
 $(top_builddir)/config.status: $(top_srcdir)/configure $(CONFIG_STATUS_DEPENDENCIES)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 
-$(top_srcdir)/configure:  $(am__configure_deps)
+$(top_srcdir)/configure: @MAINTAINER_MODE_TRUE@ $(am__configure_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
-$(ACLOCAL_M4):  $(am__aclocal_m4_deps)
+$(ACLOCAL_M4): @MAINTAINER_MODE_TRUE@ $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 $(am__aclocal_m4_deps):
 
@@ -560,12 +560,12 @@ install-data-local: install-filezilla-catalogs
 install-filezilla-catalogs: allmo
 	for i in @FILEZILLA_LINGUAS@ ; do \
 	  $(mkinstalldirs) $(DESTDIR)$(localedir)/$$i/LC_MESSAGES ; \
-	  $(INSTALL_DATA) $$i.mo $(DESTDIR)$(localedir)/$$i/LC_MESSAGES/filezilla.mo ; \
+	  $(INSTALL_DATA) $$i.mo $(DESTDIR)$(localedir)/$$i/LC_MESSAGES/zing-gui.mo ; \
 	done
 
 uninstall-local:
 	for i in @FILEZILLA_LINGUAS@ ; do \
-	  rm $(DESTDIR)$(localedir)/$$i/LC_MESSAGES/filezilla.mo ; \
+	  rm $(DESTDIR)$(localedir)/$$i/LC_MESSAGES/zing-gui.mo ; \
 	done
 
 # implicit rules
@@ -618,19 +618,19 @@ updatepo: @FILEZILLA_LINGUAS_PO_NEW@
 
 allmo: @FILEZILLA_LINGUAS_MO@
 
-@MACAPPBUNDLE_TRUE@$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales: allmo
-@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales"
+@MACAPPBUNDLE_TRUE@$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales: allmo
+@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales"
 @MACAPPBUNDLE_TRUE@	for i in @FILEZILLA_LINGUAS@ ; do \
-@MACAPPBUNDLE_TRUE@	  mkdir -p "$(top_builddir)/FileZilla.app/Contents/Resources/$$i.lproj"; \
-@MACAPPBUNDLE_TRUE@	  mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales/$$i"; \
-@MACAPPBUNDLE_TRUE@	  cp -f "$$i.mo" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales/$$i/filezilla.mo"; \
+@MACAPPBUNDLE_TRUE@	  mkdir -p "$(top_builddir)/zing-gui.app/Contents/Resources/$$i.lproj"; \
+@MACAPPBUNDLE_TRUE@	  mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales/$$i"; \
+@MACAPPBUNDLE_TRUE@	  cp -f "$$i.mo" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales/$$i/zing-gui.mo"; \
 @MACAPPBUNDLE_TRUE@	done
-@MACAPPBUNDLE_TRUE@	mkdir -p $(top_builddir)/FileZilla.app/Contents/Resources/en.lproj
+@MACAPPBUNDLE_TRUE@	mkdir -p $(top_builddir)/zing-gui.app/Contents/Resources/en.lproj
 @MACAPPBUNDLE_TRUE@	lfz_prefix=`$(PKG_CONFIG) --variable=prefix libfilezilla`; \
 @MACAPPBUNDLE_TRUE@	for i in "$${lfz_prefix}"/share/locale/*/LC_MESSAGES/libfilezilla.mo; do \
 @MACAPPBUNDLE_TRUE@	  locale=`echo $$i | sed 's/.*\/\([^\/\]*\)\/LC_MESSAGES\/libfilezilla.mo/\1/'`; \
-@MACAPPBUNDLE_TRUE@	  mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales/$$locale"; \
-@MACAPPBUNDLE_TRUE@	  cp -f "$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales/$$locale/libfilezilla.mo"; \
+@MACAPPBUNDLE_TRUE@	  mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales/$$locale"; \
+@MACAPPBUNDLE_TRUE@	  cp -f "$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales/$$locale/libfilezilla.mo"; \
 @MACAPPBUNDLE_TRUE@	done
 
 all: allmo

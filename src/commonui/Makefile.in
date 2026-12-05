@@ -92,7 +92,7 @@ POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
 @FZ_WINDOWS_TRUE@am__append_1 = -Wl,-luuid
-@MACAPPBUNDLE_TRUE@am__append_2 = libfzclient-commonui-private-mac.la
+@MACAPPBUNDLE_TRUE@am__append_2 = libzing-gui-commonui-private-mac.la
 subdir = src/commonui
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/m4/ax_append_flag.m4 \
@@ -151,52 +151,52 @@ am__uninstall_files_from_dir = { \
   }
 am__installdirs = "$(DESTDIR)$(libdir)"
 LTLIBRARIES = $(lib_LTLIBRARIES) $(noinst_LTLIBRARIES)
-libfzclient_commonui_private_mac_la_LIBADD =
-am__libfzclient_commonui_private_mac_la_SOURCES_DIST =  \
+libzing_gui_commonui_private_mac_la_LIBADD =
+am__libzing_gui_commonui_private_mac_la_SOURCES_DIST =  \
 	fz_paths_osx.mm
-@MACAPPBUNDLE_TRUE@am_libfzclient_commonui_private_mac_la_OBJECTS = libfzclient_commonui_private_mac_la-fz_paths_osx.lo
-libfzclient_commonui_private_mac_la_OBJECTS =  \
-	$(am_libfzclient_commonui_private_mac_la_OBJECTS)
+@MACAPPBUNDLE_TRUE@am_libzing_gui_commonui_private_mac_la_OBJECTS = libzing_gui_commonui_private_mac_la-fz_paths_osx.lo
+libzing_gui_commonui_private_mac_la_OBJECTS =  \
+	$(am_libzing_gui_commonui_private_mac_la_OBJECTS)
 AM_V_lt = $(am__v_lt_@AM_V@)
 am__v_lt_ = $(am__v_lt_@AM_DEFAULT_V@)
 am__v_lt_0 = --silent
 am__v_lt_1 = 
-libfzclient_commonui_private_mac_la_LINK = $(LIBTOOL) $(AM_V_lt) \
-	$(libfzclient_commonui_private_mac_la_LIBTOOLFLAGS) \
+libzing_gui_commonui_private_mac_la_LINK = $(LIBTOOL) $(AM_V_lt) \
+	$(libzing_gui_commonui_private_mac_la_LIBTOOLFLAGS) \
 	$(LIBTOOLFLAGS) --mode=link $(OBJCXXLD) \
-	$(libfzclient_commonui_private_mac_la_OBJCXXFLAGS) \
-	$(OBJCXXFLAGS) $(libfzclient_commonui_private_mac_la_LDFLAGS) \
+	$(libzing_gui_commonui_private_mac_la_OBJCXXFLAGS) \
+	$(OBJCXXFLAGS) $(libzing_gui_commonui_private_mac_la_LDFLAGS) \
 	$(LDFLAGS) -o $@
-@MACAPPBUNDLE_TRUE@am_libfzclient_commonui_private_mac_la_rpath =
-am_libfzclient_commonui_private_la_OBJECTS =  \
-	libfzclient_commonui_private_la-auto_ascii_files.lo \
-	libfzclient_commonui_private_la-buildinfo.lo \
-	libfzclient_commonui_private_la-cert_store.lo \
-	libfzclient_commonui_private_la-chmod_data.lo \
-	libfzclient_commonui_private_la-file_utils.lo \
-	libfzclient_commonui_private_la-filter.lo \
-	libfzclient_commonui_private_la-fz_paths.lo \
-	libfzclient_commonui_private_la-hostkey_store.lo \
-	libfzclient_commonui_private_la-ipcmutex.lo \
-	libfzclient_commonui_private_la-local_recursive_operation.lo \
-	libfzclient_commonui_private_la-login_manager.lo \
-	libfzclient_commonui_private_la-misc.lo \
-	libfzclient_commonui_private_la-remote_recursive_operation.lo \
-	libfzclient_commonui_private_la-options.lo \
-	libfzclient_commonui_private_la-protect.lo \
-	libfzclient_commonui_private_la-site.lo \
-	libfzclient_commonui_private_la-site_manager.lo \
-	libfzclient_commonui_private_la-updater.lo \
-	libfzclient_commonui_private_la-updater_cert.lo \
-	libfzclient_commonui_private_la-xml_cert_store.lo \
-	libfzclient_commonui_private_la-xml_file.lo \
-	libfzclient_commonui_private_la-xmlfunctions.lo
-libfzclient_commonui_private_la_OBJECTS =  \
-	$(am_libfzclient_commonui_private_la_OBJECTS)
-libfzclient_commonui_private_la_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CXX \
+@MACAPPBUNDLE_TRUE@am_libzing_gui_commonui_private_mac_la_rpath =
+am_libzing_gui_commonui_private_la_OBJECTS =  \
+	libzing_gui_commonui_private_la-auto_ascii_files.lo \
+	libzing_gui_commonui_private_la-buildinfo.lo \
+	libzing_gui_commonui_private_la-cert_store.lo \
+	libzing_gui_commonui_private_la-chmod_data.lo \
+	libzing_gui_commonui_private_la-file_utils.lo \
+	libzing_gui_commonui_private_la-filter.lo \
+	libzing_gui_commonui_private_la-fz_paths.lo \
+	libzing_gui_commonui_private_la-hostkey_store.lo \
+	libzing_gui_commonui_private_la-ipcmutex.lo \
+	libzing_gui_commonui_private_la-local_recursive_operation.lo \
+	libzing_gui_commonui_private_la-login_manager.lo \
+	libzing_gui_commonui_private_la-misc.lo \
+	libzing_gui_commonui_private_la-remote_recursive_operation.lo \
+	libzing_gui_commonui_private_la-options.lo \
+	libzing_gui_commonui_private_la-protect.lo \
+	libzing_gui_commonui_private_la-site.lo \
+	libzing_gui_commonui_private_la-site_manager.lo \
+	libzing_gui_commonui_private_la-updater.lo \
+	libzing_gui_commonui_private_la-updater_cert.lo \
+	libzing_gui_commonui_private_la-xml_cert_store.lo \
+	libzing_gui_commonui_private_la-xml_file.lo \
+	libzing_gui_commonui_private_la-xmlfunctions.lo
+libzing_gui_commonui_private_la_OBJECTS =  \
+	$(am_libzing_gui_commonui_private_la_OBJECTS)
+libzing_gui_commonui_private_la_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CXX \
 	$(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=link $(CXXLD) \
-	$(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) \
-	$(libfzclient_commonui_private_la_LDFLAGS) $(LDFLAGS) -o $@
+	$(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) \
+	$(libzing_gui_commonui_private_la_LDFLAGS) $(LDFLAGS) -o $@
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
 am__v_P_0 = false
@@ -212,29 +212,29 @@ am__v_at_1 =
 DEFAULT_INCLUDES = 
 depcomp = $(SHELL) $(top_srcdir)/config/depcomp
 am__maybe_remake_depfiles = depfiles
-am__depfiles_remade = ./$(DEPDIR)/libfzclient_commonui_private_la-auto_ascii_files.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-buildinfo.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-cert_store.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-chmod_data.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-file_utils.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-filter.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-fz_paths.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-hostkey_store.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-ipcmutex.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-local_recursive_operation.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-login_manager.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-misc.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-options.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-protect.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-remote_recursive_operation.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-site.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-site_manager.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-updater.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-updater_cert.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-xml_cert_store.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-xml_file.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_la-xmlfunctions.Plo \
-	./$(DEPDIR)/libfzclient_commonui_private_mac_la-fz_paths_osx.Plo
+am__depfiles_remade = ./$(DEPDIR)/libzing_gui_commonui_private_la-auto_ascii_files.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-buildinfo.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-cert_store.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-chmod_data.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-file_utils.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-filter.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-fz_paths.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-hostkey_store.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-ipcmutex.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-local_recursive_operation.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-login_manager.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-misc.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-options.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-protect.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-remote_recursive_operation.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-site.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-site_manager.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-updater.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-updater_cert.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-xml_cert_store.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-xml_file.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_la-xmlfunctions.Plo \
+	./$(DEPDIR)/libzing_gui_commonui_private_mac_la-fz_paths_osx.Plo
 am__mv = mv -f
 CXXCOMPILE = $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) \
 	$(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS)
@@ -290,11 +290,11 @@ AM_V_CCLD = $(am__v_CCLD_@AM_V@)
 am__v_CCLD_ = $(am__v_CCLD_@AM_DEFAULT_V@)
 am__v_CCLD_0 = @echo "  CCLD    " $@;
 am__v_CCLD_1 = 
-SOURCES = $(libfzclient_commonui_private_mac_la_SOURCES) \
-	$(libfzclient_commonui_private_la_SOURCES)
+SOURCES = $(libzing_gui_commonui_private_mac_la_SOURCES) \
+	$(libzing_gui_commonui_private_la_SOURCES)
 DIST_SOURCES =  \
-	$(am__libfzclient_commonui_private_mac_la_SOURCES_DIST) \
-	$(libfzclient_commonui_private_la_SOURCES)
+	$(am__libzing_gui_commonui_private_mac_la_SOURCES_DIST) \
+	$(libzing_gui_commonui_private_la_SOURCES)
 am__can_run_installinfo = \
   case $$AM_UPDATE_INFO_DIR in \
     n|no|NO) false;; \
@@ -394,12 +394,12 @@ LIPO = @LIPO@
 LN_S = @LN_S@
 LTLIBOBJS = @LTLIBOBJS@
 LT_SYS_LIBRARY_PATH = @LT_SYS_LIBRARY_PATH@
+MAINT = @MAINT@
 MAKEINFO = @MAKEINFO@
 MANIFEST_TOOL = @MANIFEST_TOOL@
 MKDIR_P = @MKDIR_P@
 NM = @NM@
 NMEDIT = @NMEDIT@
-NSIS_64BIT = @NSIS_64BIT@
 OBJCXX = @OBJCXX@
 OBJCXXDEPMODE = @OBJCXXDEPMODE@
 OBJCXXFLAGS = @OBJCXXFLAGS@
@@ -508,18 +508,18 @@ top_srcdir = @top_srcdir@
 xdgopen = @xdgopen@
 xgettext = @xgettext@
 AUTOMAKE_OPTIONS = subdir-objects
-lib_LTLIBRARIES = libfzclient-commonui-private.la
-libfzclient_commonui_private_la_CPPFLAGS = -I$(top_builddir)/config \
+lib_LTLIBRARIES = libzing-gui-commonui-private.la
+libzing_gui_commonui_private_la_CPPFLAGS = -I$(top_builddir)/config \
 	$(LIBFILEZILLA_CFLAGS) $(LIBFZSSH_CFLAGS) \
 	-DBUILDING_FZ_COMMONUI
-libfzclient_commonui_private_la_CXXFLAGS = -fvisibility=hidden
-libfzclient_commonui_private_la_LDFLAGS = -no-undefined -release \
+libzing_gui_commonui_private_la_CXXFLAGS = -fvisibility=hidden
+libzing_gui_commonui_private_la_LDFLAGS = -no-undefined -release \
 	$(PACKAGE_VERSION_MAJOR).$(PACKAGE_VERSION_MINOR).$(PACKAGE_VERSION_MICRO) \
-	../engine/libfzclient-private.la $(LIBFILEZILLA_LIBS) \
+	../engine/libzing-gui-private.la $(LIBFILEZILLA_LIBS) \
 	$(PUGIXML_LIBS) $(LIBFZSSH_LIBS) $(am__append_1)
-libfzclient_commonui_private_la_DEPENDENCIES =  \
-	../engine/libfzclient-private.la $(am__append_2)
-libfzclient_commonui_private_la_SOURCES = \
+libzing_gui_commonui_private_la_DEPENDENCIES =  \
+	../engine/libzing-gui-private.la $(am__append_2)
+libzing_gui_commonui_private_la_SOURCES = \
 	auto_ascii_files.cpp \
 	buildinfo.cpp \
 	cert_store.cpp \
@@ -570,23 +570,23 @@ noinst_HEADERS = \
 	xml_file.h \
 	xmlfunctions.h
 
-@MACAPPBUNDLE_TRUE@noinst_LTLIBRARIES = libfzclient-commonui-private-mac.la
-@MACAPPBUNDLE_TRUE@libfzclient_commonui_private_mac_la_CPPFLAGS =  \
+@MACAPPBUNDLE_TRUE@noinst_LTLIBRARIES = libzing-gui-commonui-private-mac.la
+@MACAPPBUNDLE_TRUE@libzing_gui_commonui_private_mac_la_CPPFLAGS =  \
 @MACAPPBUNDLE_TRUE@	-I$(top_builddir)/config \
 @MACAPPBUNDLE_TRUE@	$(LIBFILEZILLA_CFLAGS) \
 @MACAPPBUNDLE_TRUE@	-DBUILDING_FZ_COMMONUI
-@MACAPPBUNDLE_TRUE@libfzclient_commonui_private_mac_la_LIBTOOLFLAGS = --tag=CXX
-@MACAPPBUNDLE_TRUE@libfzclient_commonui_private_mac_la_OBJCXXFLAGS = -fvisibility=hidden
-@MACAPPBUNDLE_TRUE@libfzclient_commonui_private_mac_la_SOURCES = \
+@MACAPPBUNDLE_TRUE@libzing_gui_commonui_private_mac_la_LIBTOOLFLAGS = --tag=CXX
+@MACAPPBUNDLE_TRUE@libzing_gui_commonui_private_mac_la_OBJCXXFLAGS = -fvisibility=hidden
+@MACAPPBUNDLE_TRUE@libzing_gui_commonui_private_mac_la_SOURCES = \
 @MACAPPBUNDLE_TRUE@	fz_paths_osx.mm
 
-@MACAPPBUNDLE_TRUE@libfzclient_commonui_private_mac_la_LDFLAGS = -framework Cocoa
-@MACAPPBUNDLE_TRUE@libfzclient_commonui_private_la_LIBADD = libfzclient-commonui-private-mac.la
+@MACAPPBUNDLE_TRUE@libzing_gui_commonui_private_mac_la_LDFLAGS = -framework Cocoa
+@MACAPPBUNDLE_TRUE@libzing_gui_commonui_private_la_LIBADD = libzing-gui-commonui-private-mac.la
 all: all-am
 
 .SUFFIXES:
 .SUFFIXES: .cpp .lo .mm .o .obj
-$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
+$(srcdir)/Makefile.in: @MAINTAINER_MODE_TRUE@ $(srcdir)/Makefile.am  $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
 	    *$$dep*) \
@@ -610,9 +610,9 @@ Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
 $(top_builddir)/config.status: $(top_srcdir)/configure $(CONFIG_STATUS_DEPENDENCIES)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 
-$(top_srcdir)/configure:  $(am__configure_deps)
+$(top_srcdir)/configure: @MAINTAINER_MODE_TRUE@ $(am__configure_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
-$(ACLOCAL_M4):  $(am__aclocal_m4_deps)
+$(ACLOCAL_M4): @MAINTAINER_MODE_TRUE@ $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 $(am__aclocal_m4_deps):
 
@@ -658,11 +658,11 @@ clean-noinstLTLIBRARIES:
 	echo rm -f $${locs}; \
 	$(am__rm_f) $${locs}
 
-libfzclient-commonui-private-mac.la: $(libfzclient_commonui_private_mac_la_OBJECTS) $(libfzclient_commonui_private_mac_la_DEPENDENCIES) $(EXTRA_libfzclient_commonui_private_mac_la_DEPENDENCIES) 
-	$(AM_V_OBJCXXLD)$(libfzclient_commonui_private_mac_la_LINK) $(am_libfzclient_commonui_private_mac_la_rpath) $(libfzclient_commonui_private_mac_la_OBJECTS) $(libfzclient_commonui_private_mac_la_LIBADD) $(LIBS)
+libzing-gui-commonui-private-mac.la: $(libzing_gui_commonui_private_mac_la_OBJECTS) $(libzing_gui_commonui_private_mac_la_DEPENDENCIES) $(EXTRA_libzing_gui_commonui_private_mac_la_DEPENDENCIES)
+	$(AM_V_OBJCXXLD)$(libzing_gui_commonui_private_mac_la_LINK) $(am_libzing_gui_commonui_private_mac_la_rpath) $(libzing_gui_commonui_private_mac_la_OBJECTS) $(libzing_gui_commonui_private_mac_la_LIBADD) $(LIBS)
 
-libfzclient-commonui-private.la: $(libfzclient_commonui_private_la_OBJECTS) $(libfzclient_commonui_private_la_DEPENDENCIES) $(EXTRA_libfzclient_commonui_private_la_DEPENDENCIES) 
-	$(AM_V_CXXLD)$(libfzclient_commonui_private_la_LINK) -rpath $(libdir) $(libfzclient_commonui_private_la_OBJECTS) $(libfzclient_commonui_private_la_LIBADD) $(LIBS)
+libzing-gui-commonui-private.la: $(libzing_gui_commonui_private_la_OBJECTS) $(libzing_gui_commonui_private_la_DEPENDENCIES) $(EXTRA_libzing_gui_commonui_private_la_DEPENDENCIES)
+	$(AM_V_CXXLD)$(libzing_gui_commonui_private_la_LINK) -rpath $(libdir) $(libzing_gui_commonui_private_la_OBJECTS) $(libzing_gui_commonui_private_la_LIBADD) $(LIBS)
 
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)
@@ -670,29 +670,29 @@ mostlyclean-compile:
 distclean-compile:
 	-rm -f *.tab.c
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-auto_ascii_files.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-buildinfo.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-cert_store.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-chmod_data.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-file_utils.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-filter.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-fz_paths.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-hostkey_store.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-ipcmutex.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-local_recursive_operation.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-login_manager.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-misc.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-options.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-protect.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-remote_recursive_operation.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-site.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-site_manager.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-updater.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-updater_cert.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-xml_cert_store.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-xml_file.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_la-xmlfunctions.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libfzclient_commonui_private_mac_la-fz_paths_osx.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-auto_ascii_files.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-buildinfo.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-cert_store.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-chmod_data.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-file_utils.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-filter.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-fz_paths.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-hostkey_store.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-ipcmutex.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-local_recursive_operation.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-login_manager.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-misc.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-options.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-protect.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-remote_recursive_operation.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-site.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-site_manager.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-updater.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-updater_cert.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-xml_cert_store.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-xml_file.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_la-xmlfunctions.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libzing_gui_commonui_private_mac_la-fz_paths_osx.Plo@am__quote@ # am--include-marker
 
 $(am__depfiles_remade):
 	@$(MKDIR_P) $(@D)
@@ -724,159 +724,159 @@ am--depfiles: $(am__depfiles_remade)
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LTCXXCOMPILE) -c -o $@ $<
 
-libfzclient_commonui_private_la-auto_ascii_files.lo: auto_ascii_files.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-auto_ascii_files.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-auto_ascii_files.Tpo -c -o libfzclient_commonui_private_la-auto_ascii_files.lo `test -f 'auto_ascii_files.cpp' || echo '$(srcdir)/'`auto_ascii_files.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-auto_ascii_files.Tpo $(DEPDIR)/libfzclient_commonui_private_la-auto_ascii_files.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='auto_ascii_files.cpp' object='libfzclient_commonui_private_la-auto_ascii_files.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-auto_ascii_files.lo: auto_ascii_files.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-auto_ascii_files.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-auto_ascii_files.Tpo -c -o libzing_gui_commonui_private_la-auto_ascii_files.lo `test -f 'auto_ascii_files.cpp' || echo '$(srcdir)/'`auto_ascii_files.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-auto_ascii_files.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-auto_ascii_files.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='auto_ascii_files.cpp' object='libzing_gui_commonui_private_la-auto_ascii_files.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-auto_ascii_files.lo `test -f 'auto_ascii_files.cpp' || echo '$(srcdir)/'`auto_ascii_files.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-auto_ascii_files.lo `test -f 'auto_ascii_files.cpp' || echo '$(srcdir)/'`auto_ascii_files.cpp
 
-libfzclient_commonui_private_la-buildinfo.lo: buildinfo.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-buildinfo.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-buildinfo.Tpo -c -o libfzclient_commonui_private_la-buildinfo.lo `test -f 'buildinfo.cpp' || echo '$(srcdir)/'`buildinfo.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-buildinfo.Tpo $(DEPDIR)/libfzclient_commonui_private_la-buildinfo.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='buildinfo.cpp' object='libfzclient_commonui_private_la-buildinfo.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-buildinfo.lo: buildinfo.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-buildinfo.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-buildinfo.Tpo -c -o libzing_gui_commonui_private_la-buildinfo.lo `test -f 'buildinfo.cpp' || echo '$(srcdir)/'`buildinfo.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-buildinfo.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-buildinfo.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='buildinfo.cpp' object='libzing_gui_commonui_private_la-buildinfo.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-buildinfo.lo `test -f 'buildinfo.cpp' || echo '$(srcdir)/'`buildinfo.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-buildinfo.lo `test -f 'buildinfo.cpp' || echo '$(srcdir)/'`buildinfo.cpp
 
-libfzclient_commonui_private_la-cert_store.lo: cert_store.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-cert_store.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-cert_store.Tpo -c -o libfzclient_commonui_private_la-cert_store.lo `test -f 'cert_store.cpp' || echo '$(srcdir)/'`cert_store.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-cert_store.Tpo $(DEPDIR)/libfzclient_commonui_private_la-cert_store.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='cert_store.cpp' object='libfzclient_commonui_private_la-cert_store.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-cert_store.lo: cert_store.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-cert_store.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-cert_store.Tpo -c -o libzing_gui_commonui_private_la-cert_store.lo `test -f 'cert_store.cpp' || echo '$(srcdir)/'`cert_store.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-cert_store.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-cert_store.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='cert_store.cpp' object='libzing_gui_commonui_private_la-cert_store.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-cert_store.lo `test -f 'cert_store.cpp' || echo '$(srcdir)/'`cert_store.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-cert_store.lo `test -f 'cert_store.cpp' || echo '$(srcdir)/'`cert_store.cpp
 
-libfzclient_commonui_private_la-chmod_data.lo: chmod_data.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-chmod_data.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-chmod_data.Tpo -c -o libfzclient_commonui_private_la-chmod_data.lo `test -f 'chmod_data.cpp' || echo '$(srcdir)/'`chmod_data.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-chmod_data.Tpo $(DEPDIR)/libfzclient_commonui_private_la-chmod_data.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='chmod_data.cpp' object='libfzclient_commonui_private_la-chmod_data.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-chmod_data.lo: chmod_data.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-chmod_data.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-chmod_data.Tpo -c -o libzing_gui_commonui_private_la-chmod_data.lo `test -f 'chmod_data.cpp' || echo '$(srcdir)/'`chmod_data.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-chmod_data.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-chmod_data.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='chmod_data.cpp' object='libzing_gui_commonui_private_la-chmod_data.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-chmod_data.lo `test -f 'chmod_data.cpp' || echo '$(srcdir)/'`chmod_data.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-chmod_data.lo `test -f 'chmod_data.cpp' || echo '$(srcdir)/'`chmod_data.cpp
 
-libfzclient_commonui_private_la-file_utils.lo: file_utils.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-file_utils.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-file_utils.Tpo -c -o libfzclient_commonui_private_la-file_utils.lo `test -f 'file_utils.cpp' || echo '$(srcdir)/'`file_utils.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-file_utils.Tpo $(DEPDIR)/libfzclient_commonui_private_la-file_utils.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='file_utils.cpp' object='libfzclient_commonui_private_la-file_utils.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-file_utils.lo: file_utils.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-file_utils.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-file_utils.Tpo -c -o libzing_gui_commonui_private_la-file_utils.lo `test -f 'file_utils.cpp' || echo '$(srcdir)/'`file_utils.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-file_utils.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-file_utils.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='file_utils.cpp' object='libzing_gui_commonui_private_la-file_utils.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-file_utils.lo `test -f 'file_utils.cpp' || echo '$(srcdir)/'`file_utils.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-file_utils.lo `test -f 'file_utils.cpp' || echo '$(srcdir)/'`file_utils.cpp
 
-libfzclient_commonui_private_la-filter.lo: filter.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-filter.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-filter.Tpo -c -o libfzclient_commonui_private_la-filter.lo `test -f 'filter.cpp' || echo '$(srcdir)/'`filter.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-filter.Tpo $(DEPDIR)/libfzclient_commonui_private_la-filter.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='filter.cpp' object='libfzclient_commonui_private_la-filter.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-filter.lo: filter.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-filter.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-filter.Tpo -c -o libzing_gui_commonui_private_la-filter.lo `test -f 'filter.cpp' || echo '$(srcdir)/'`filter.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-filter.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-filter.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='filter.cpp' object='libzing_gui_commonui_private_la-filter.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-filter.lo `test -f 'filter.cpp' || echo '$(srcdir)/'`filter.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-filter.lo `test -f 'filter.cpp' || echo '$(srcdir)/'`filter.cpp
 
-libfzclient_commonui_private_la-fz_paths.lo: fz_paths.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-fz_paths.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-fz_paths.Tpo -c -o libfzclient_commonui_private_la-fz_paths.lo `test -f 'fz_paths.cpp' || echo '$(srcdir)/'`fz_paths.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-fz_paths.Tpo $(DEPDIR)/libfzclient_commonui_private_la-fz_paths.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='fz_paths.cpp' object='libfzclient_commonui_private_la-fz_paths.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-fz_paths.lo: fz_paths.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-fz_paths.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-fz_paths.Tpo -c -o libzing_gui_commonui_private_la-fz_paths.lo `test -f 'fz_paths.cpp' || echo '$(srcdir)/'`fz_paths.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-fz_paths.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-fz_paths.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='fz_paths.cpp' object='libzing_gui_commonui_private_la-fz_paths.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-fz_paths.lo `test -f 'fz_paths.cpp' || echo '$(srcdir)/'`fz_paths.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-fz_paths.lo `test -f 'fz_paths.cpp' || echo '$(srcdir)/'`fz_paths.cpp
 
-libfzclient_commonui_private_la-hostkey_store.lo: hostkey_store.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-hostkey_store.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-hostkey_store.Tpo -c -o libfzclient_commonui_private_la-hostkey_store.lo `test -f 'hostkey_store.cpp' || echo '$(srcdir)/'`hostkey_store.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-hostkey_store.Tpo $(DEPDIR)/libfzclient_commonui_private_la-hostkey_store.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='hostkey_store.cpp' object='libfzclient_commonui_private_la-hostkey_store.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-hostkey_store.lo: hostkey_store.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-hostkey_store.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-hostkey_store.Tpo -c -o libzing_gui_commonui_private_la-hostkey_store.lo `test -f 'hostkey_store.cpp' || echo '$(srcdir)/'`hostkey_store.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-hostkey_store.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-hostkey_store.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='hostkey_store.cpp' object='libzing_gui_commonui_private_la-hostkey_store.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-hostkey_store.lo `test -f 'hostkey_store.cpp' || echo '$(srcdir)/'`hostkey_store.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-hostkey_store.lo `test -f 'hostkey_store.cpp' || echo '$(srcdir)/'`hostkey_store.cpp
 
-libfzclient_commonui_private_la-ipcmutex.lo: ipcmutex.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-ipcmutex.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-ipcmutex.Tpo -c -o libfzclient_commonui_private_la-ipcmutex.lo `test -f 'ipcmutex.cpp' || echo '$(srcdir)/'`ipcmutex.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-ipcmutex.Tpo $(DEPDIR)/libfzclient_commonui_private_la-ipcmutex.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='ipcmutex.cpp' object='libfzclient_commonui_private_la-ipcmutex.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-ipcmutex.lo: ipcmutex.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-ipcmutex.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-ipcmutex.Tpo -c -o libzing_gui_commonui_private_la-ipcmutex.lo `test -f 'ipcmutex.cpp' || echo '$(srcdir)/'`ipcmutex.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-ipcmutex.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-ipcmutex.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='ipcmutex.cpp' object='libzing_gui_commonui_private_la-ipcmutex.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-ipcmutex.lo `test -f 'ipcmutex.cpp' || echo '$(srcdir)/'`ipcmutex.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-ipcmutex.lo `test -f 'ipcmutex.cpp' || echo '$(srcdir)/'`ipcmutex.cpp
 
-libfzclient_commonui_private_la-local_recursive_operation.lo: local_recursive_operation.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-local_recursive_operation.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-local_recursive_operation.Tpo -c -o libfzclient_commonui_private_la-local_recursive_operation.lo `test -f 'local_recursive_operation.cpp' || echo '$(srcdir)/'`local_recursive_operation.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-local_recursive_operation.Tpo $(DEPDIR)/libfzclient_commonui_private_la-local_recursive_operation.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='local_recursive_operation.cpp' object='libfzclient_commonui_private_la-local_recursive_operation.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-local_recursive_operation.lo: local_recursive_operation.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-local_recursive_operation.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-local_recursive_operation.Tpo -c -o libzing_gui_commonui_private_la-local_recursive_operation.lo `test -f 'local_recursive_operation.cpp' || echo '$(srcdir)/'`local_recursive_operation.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-local_recursive_operation.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-local_recursive_operation.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='local_recursive_operation.cpp' object='libzing_gui_commonui_private_la-local_recursive_operation.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-local_recursive_operation.lo `test -f 'local_recursive_operation.cpp' || echo '$(srcdir)/'`local_recursive_operation.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-local_recursive_operation.lo `test -f 'local_recursive_operation.cpp' || echo '$(srcdir)/'`local_recursive_operation.cpp
 
-libfzclient_commonui_private_la-login_manager.lo: login_manager.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-login_manager.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-login_manager.Tpo -c -o libfzclient_commonui_private_la-login_manager.lo `test -f 'login_manager.cpp' || echo '$(srcdir)/'`login_manager.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-login_manager.Tpo $(DEPDIR)/libfzclient_commonui_private_la-login_manager.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='login_manager.cpp' object='libfzclient_commonui_private_la-login_manager.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-login_manager.lo: login_manager.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-login_manager.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-login_manager.Tpo -c -o libzing_gui_commonui_private_la-login_manager.lo `test -f 'login_manager.cpp' || echo '$(srcdir)/'`login_manager.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-login_manager.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-login_manager.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='login_manager.cpp' object='libzing_gui_commonui_private_la-login_manager.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-login_manager.lo `test -f 'login_manager.cpp' || echo '$(srcdir)/'`login_manager.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-login_manager.lo `test -f 'login_manager.cpp' || echo '$(srcdir)/'`login_manager.cpp
 
-libfzclient_commonui_private_la-misc.lo: misc.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-misc.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-misc.Tpo -c -o libfzclient_commonui_private_la-misc.lo `test -f 'misc.cpp' || echo '$(srcdir)/'`misc.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-misc.Tpo $(DEPDIR)/libfzclient_commonui_private_la-misc.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='misc.cpp' object='libfzclient_commonui_private_la-misc.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-misc.lo: misc.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-misc.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-misc.Tpo -c -o libzing_gui_commonui_private_la-misc.lo `test -f 'misc.cpp' || echo '$(srcdir)/'`misc.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-misc.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-misc.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='misc.cpp' object='libzing_gui_commonui_private_la-misc.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-misc.lo `test -f 'misc.cpp' || echo '$(srcdir)/'`misc.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-misc.lo `test -f 'misc.cpp' || echo '$(srcdir)/'`misc.cpp
 
-libfzclient_commonui_private_la-remote_recursive_operation.lo: remote_recursive_operation.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-remote_recursive_operation.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-remote_recursive_operation.Tpo -c -o libfzclient_commonui_private_la-remote_recursive_operation.lo `test -f 'remote_recursive_operation.cpp' || echo '$(srcdir)/'`remote_recursive_operation.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-remote_recursive_operation.Tpo $(DEPDIR)/libfzclient_commonui_private_la-remote_recursive_operation.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='remote_recursive_operation.cpp' object='libfzclient_commonui_private_la-remote_recursive_operation.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-remote_recursive_operation.lo: remote_recursive_operation.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-remote_recursive_operation.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-remote_recursive_operation.Tpo -c -o libzing_gui_commonui_private_la-remote_recursive_operation.lo `test -f 'remote_recursive_operation.cpp' || echo '$(srcdir)/'`remote_recursive_operation.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-remote_recursive_operation.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-remote_recursive_operation.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='remote_recursive_operation.cpp' object='libzing_gui_commonui_private_la-remote_recursive_operation.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-remote_recursive_operation.lo `test -f 'remote_recursive_operation.cpp' || echo '$(srcdir)/'`remote_recursive_operation.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-remote_recursive_operation.lo `test -f 'remote_recursive_operation.cpp' || echo '$(srcdir)/'`remote_recursive_operation.cpp
 
-libfzclient_commonui_private_la-options.lo: options.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-options.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-options.Tpo -c -o libfzclient_commonui_private_la-options.lo `test -f 'options.cpp' || echo '$(srcdir)/'`options.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-options.Tpo $(DEPDIR)/libfzclient_commonui_private_la-options.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='options.cpp' object='libfzclient_commonui_private_la-options.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-options.lo: options.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-options.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-options.Tpo -c -o libzing_gui_commonui_private_la-options.lo `test -f 'options.cpp' || echo '$(srcdir)/'`options.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-options.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-options.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='options.cpp' object='libzing_gui_commonui_private_la-options.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-options.lo `test -f 'options.cpp' || echo '$(srcdir)/'`options.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-options.lo `test -f 'options.cpp' || echo '$(srcdir)/'`options.cpp
 
-libfzclient_commonui_private_la-protect.lo: protect.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-protect.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-protect.Tpo -c -o libfzclient_commonui_private_la-protect.lo `test -f 'protect.cpp' || echo '$(srcdir)/'`protect.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-protect.Tpo $(DEPDIR)/libfzclient_commonui_private_la-protect.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='protect.cpp' object='libfzclient_commonui_private_la-protect.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-protect.lo: protect.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-protect.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-protect.Tpo -c -o libzing_gui_commonui_private_la-protect.lo `test -f 'protect.cpp' || echo '$(srcdir)/'`protect.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-protect.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-protect.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='protect.cpp' object='libzing_gui_commonui_private_la-protect.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-protect.lo `test -f 'protect.cpp' || echo '$(srcdir)/'`protect.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-protect.lo `test -f 'protect.cpp' || echo '$(srcdir)/'`protect.cpp
 
-libfzclient_commonui_private_la-site.lo: site.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-site.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-site.Tpo -c -o libfzclient_commonui_private_la-site.lo `test -f 'site.cpp' || echo '$(srcdir)/'`site.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-site.Tpo $(DEPDIR)/libfzclient_commonui_private_la-site.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='site.cpp' object='libfzclient_commonui_private_la-site.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-site.lo: site.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-site.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-site.Tpo -c -o libzing_gui_commonui_private_la-site.lo `test -f 'site.cpp' || echo '$(srcdir)/'`site.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-site.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-site.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='site.cpp' object='libzing_gui_commonui_private_la-site.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-site.lo `test -f 'site.cpp' || echo '$(srcdir)/'`site.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-site.lo `test -f 'site.cpp' || echo '$(srcdir)/'`site.cpp
 
-libfzclient_commonui_private_la-site_manager.lo: site_manager.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-site_manager.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-site_manager.Tpo -c -o libfzclient_commonui_private_la-site_manager.lo `test -f 'site_manager.cpp' || echo '$(srcdir)/'`site_manager.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-site_manager.Tpo $(DEPDIR)/libfzclient_commonui_private_la-site_manager.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='site_manager.cpp' object='libfzclient_commonui_private_la-site_manager.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-site_manager.lo: site_manager.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-site_manager.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-site_manager.Tpo -c -o libzing_gui_commonui_private_la-site_manager.lo `test -f 'site_manager.cpp' || echo '$(srcdir)/'`site_manager.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-site_manager.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-site_manager.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='site_manager.cpp' object='libzing_gui_commonui_private_la-site_manager.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-site_manager.lo `test -f 'site_manager.cpp' || echo '$(srcdir)/'`site_manager.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-site_manager.lo `test -f 'site_manager.cpp' || echo '$(srcdir)/'`site_manager.cpp
 
-libfzclient_commonui_private_la-updater.lo: updater.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-updater.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-updater.Tpo -c -o libfzclient_commonui_private_la-updater.lo `test -f 'updater.cpp' || echo '$(srcdir)/'`updater.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-updater.Tpo $(DEPDIR)/libfzclient_commonui_private_la-updater.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='updater.cpp' object='libfzclient_commonui_private_la-updater.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-updater.lo: updater.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-updater.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-updater.Tpo -c -o libzing_gui_commonui_private_la-updater.lo `test -f 'updater.cpp' || echo '$(srcdir)/'`updater.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-updater.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-updater.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='updater.cpp' object='libzing_gui_commonui_private_la-updater.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-updater.lo `test -f 'updater.cpp' || echo '$(srcdir)/'`updater.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-updater.lo `test -f 'updater.cpp' || echo '$(srcdir)/'`updater.cpp
 
-libfzclient_commonui_private_la-updater_cert.lo: updater_cert.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-updater_cert.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-updater_cert.Tpo -c -o libfzclient_commonui_private_la-updater_cert.lo `test -f 'updater_cert.cpp' || echo '$(srcdir)/'`updater_cert.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-updater_cert.Tpo $(DEPDIR)/libfzclient_commonui_private_la-updater_cert.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='updater_cert.cpp' object='libfzclient_commonui_private_la-updater_cert.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-updater_cert.lo: updater_cert.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-updater_cert.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-updater_cert.Tpo -c -o libzing_gui_commonui_private_la-updater_cert.lo `test -f 'updater_cert.cpp' || echo '$(srcdir)/'`updater_cert.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-updater_cert.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-updater_cert.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='updater_cert.cpp' object='libzing_gui_commonui_private_la-updater_cert.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-updater_cert.lo `test -f 'updater_cert.cpp' || echo '$(srcdir)/'`updater_cert.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-updater_cert.lo `test -f 'updater_cert.cpp' || echo '$(srcdir)/'`updater_cert.cpp
 
-libfzclient_commonui_private_la-xml_cert_store.lo: xml_cert_store.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-xml_cert_store.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-xml_cert_store.Tpo -c -o libfzclient_commonui_private_la-xml_cert_store.lo `test -f 'xml_cert_store.cpp' || echo '$(srcdir)/'`xml_cert_store.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-xml_cert_store.Tpo $(DEPDIR)/libfzclient_commonui_private_la-xml_cert_store.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='xml_cert_store.cpp' object='libfzclient_commonui_private_la-xml_cert_store.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-xml_cert_store.lo: xml_cert_store.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-xml_cert_store.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-xml_cert_store.Tpo -c -o libzing_gui_commonui_private_la-xml_cert_store.lo `test -f 'xml_cert_store.cpp' || echo '$(srcdir)/'`xml_cert_store.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-xml_cert_store.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-xml_cert_store.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='xml_cert_store.cpp' object='libzing_gui_commonui_private_la-xml_cert_store.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-xml_cert_store.lo `test -f 'xml_cert_store.cpp' || echo '$(srcdir)/'`xml_cert_store.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-xml_cert_store.lo `test -f 'xml_cert_store.cpp' || echo '$(srcdir)/'`xml_cert_store.cpp
 
-libfzclient_commonui_private_la-xml_file.lo: xml_file.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-xml_file.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-xml_file.Tpo -c -o libfzclient_commonui_private_la-xml_file.lo `test -f 'xml_file.cpp' || echo '$(srcdir)/'`xml_file.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-xml_file.Tpo $(DEPDIR)/libfzclient_commonui_private_la-xml_file.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='xml_file.cpp' object='libfzclient_commonui_private_la-xml_file.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-xml_file.lo: xml_file.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-xml_file.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-xml_file.Tpo -c -o libzing_gui_commonui_private_la-xml_file.lo `test -f 'xml_file.cpp' || echo '$(srcdir)/'`xml_file.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-xml_file.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-xml_file.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='xml_file.cpp' object='libzing_gui_commonui_private_la-xml_file.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-xml_file.lo `test -f 'xml_file.cpp' || echo '$(srcdir)/'`xml_file.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-xml_file.lo `test -f 'xml_file.cpp' || echo '$(srcdir)/'`xml_file.cpp
 
-libfzclient_commonui_private_la-xmlfunctions.lo: xmlfunctions.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libfzclient_commonui_private_la-xmlfunctions.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_la-xmlfunctions.Tpo -c -o libfzclient_commonui_private_la-xmlfunctions.lo `test -f 'xmlfunctions.cpp' || echo '$(srcdir)/'`xmlfunctions.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_la-xmlfunctions.Tpo $(DEPDIR)/libfzclient_commonui_private_la-xmlfunctions.Plo
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='xmlfunctions.cpp' object='libfzclient_commonui_private_la-xmlfunctions.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_la-xmlfunctions.lo: xmlfunctions.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -MT libzing_gui_commonui_private_la-xmlfunctions.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_la-xmlfunctions.Tpo -c -o libzing_gui_commonui_private_la-xmlfunctions.lo `test -f 'xmlfunctions.cpp' || echo '$(srcdir)/'`xmlfunctions.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_la-xmlfunctions.Tpo $(DEPDIR)/libzing_gui_commonui_private_la-xmlfunctions.Plo
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='xmlfunctions.cpp' object='libzing_gui_commonui_private_la-xmlfunctions.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libfzclient_commonui_private_la-xmlfunctions.lo `test -f 'xmlfunctions.cpp' || echo '$(srcdir)/'`xmlfunctions.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CXX $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_la_CXXFLAGS) $(CXXFLAGS) -c -o libzing_gui_commonui_private_la-xmlfunctions.lo `test -f 'xmlfunctions.cpp' || echo '$(srcdir)/'`xmlfunctions.cpp
 
 .mm.o:
 @am__fastdepOBJCXX_TRUE@	$(AM_V_OBJCXX)depbase=`echo $@ | sed 's|[^/]*$$|$(DEPDIR)/&|;s|\.o$$||'`;\
@@ -902,12 +902,12 @@ libfzclient_commonui_private_la-xmlfunctions.lo: xmlfunctions.cpp
 @AMDEP_TRUE@@am__fastdepOBJCXX_FALSE@	DEPDIR=$(DEPDIR) $(OBJCXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepOBJCXX_FALSE@	$(AM_V_OBJCXX@am__nodep@)$(LTOBJCXXCOMPILE) -c -o $@ $<
 
-libfzclient_commonui_private_mac_la-fz_paths_osx.lo: fz_paths_osx.mm
-@am__fastdepOBJCXX_TRUE@	$(AM_V_OBJCXX)$(LIBTOOL) $(AM_V_lt) $(libfzclient_commonui_private_mac_la_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(OBJCXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_mac_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_mac_la_OBJCXXFLAGS) $(OBJCXXFLAGS) -MT libfzclient_commonui_private_mac_la-fz_paths_osx.lo -MD -MP -MF $(DEPDIR)/libfzclient_commonui_private_mac_la-fz_paths_osx.Tpo -c -o libfzclient_commonui_private_mac_la-fz_paths_osx.lo `test -f 'fz_paths_osx.mm' || echo '$(srcdir)/'`fz_paths_osx.mm
-@am__fastdepOBJCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libfzclient_commonui_private_mac_la-fz_paths_osx.Tpo $(DEPDIR)/libfzclient_commonui_private_mac_la-fz_paths_osx.Plo
-@AMDEP_TRUE@@am__fastdepOBJCXX_FALSE@	$(AM_V_OBJCXX)source='fz_paths_osx.mm' object='libfzclient_commonui_private_mac_la-fz_paths_osx.lo' libtool=yes @AMDEPBACKSLASH@
+libzing_gui_commonui_private_mac_la-fz_paths_osx.lo: fz_paths_osx.mm
+@am__fastdepOBJCXX_TRUE@	$(AM_V_OBJCXX)$(LIBTOOL) $(AM_V_lt) $(libzing_gui_commonui_private_mac_la_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(OBJCXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_mac_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_mac_la_OBJCXXFLAGS) $(OBJCXXFLAGS) -MT libzing_gui_commonui_private_mac_la-fz_paths_osx.lo -MD -MP -MF $(DEPDIR)/libzing_gui_commonui_private_mac_la-fz_paths_osx.Tpo -c -o libzing_gui_commonui_private_mac_la-fz_paths_osx.lo `test -f 'fz_paths_osx.mm' || echo '$(srcdir)/'`fz_paths_osx.mm
+@am__fastdepOBJCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libzing_gui_commonui_private_mac_la-fz_paths_osx.Tpo $(DEPDIR)/libzing_gui_commonui_private_mac_la-fz_paths_osx.Plo
+@AMDEP_TRUE@@am__fastdepOBJCXX_FALSE@	$(AM_V_OBJCXX)source='fz_paths_osx.mm' object='libzing_gui_commonui_private_mac_la-fz_paths_osx.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepOBJCXX_FALSE@	DEPDIR=$(DEPDIR) $(OBJCXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepOBJCXX_FALSE@	$(AM_V_OBJCXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) $(libfzclient_commonui_private_mac_la_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(OBJCXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_commonui_private_mac_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_commonui_private_mac_la_OBJCXXFLAGS) $(OBJCXXFLAGS) -c -o libfzclient_commonui_private_mac_la-fz_paths_osx.lo `test -f 'fz_paths_osx.mm' || echo '$(srcdir)/'`fz_paths_osx.mm
+@am__fastdepOBJCXX_FALSE@	$(AM_V_OBJCXX@am__nodep@)$(LIBTOOL) $(AM_V_lt) $(libzing_gui_commonui_private_mac_la_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(OBJCXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_commonui_private_mac_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_commonui_private_mac_la_OBJCXXFLAGS) $(OBJCXXFLAGS) -c -o libzing_gui_commonui_private_mac_la-fz_paths_osx.lo `test -f 'fz_paths_osx.mm' || echo '$(srcdir)/'`fz_paths_osx.mm
 
 mostlyclean-libtool:
 	-rm -f *.lo
@@ -1042,29 +1042,29 @@ clean-am: clean-generic clean-libLTLIBRARIES clean-libtool \
 	clean-noinstLTLIBRARIES mostlyclean-am
 
 distclean: distclean-am
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-auto_ascii_files.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-buildinfo.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-cert_store.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-chmod_data.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-file_utils.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-filter.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-fz_paths.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-hostkey_store.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-ipcmutex.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-local_recursive_operation.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-login_manager.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-misc.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-options.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-protect.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-remote_recursive_operation.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-site.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-site_manager.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-updater.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-updater_cert.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-xml_cert_store.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-xml_file.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-xmlfunctions.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_mac_la-fz_paths_osx.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-auto_ascii_files.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-buildinfo.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-cert_store.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-chmod_data.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-file_utils.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-filter.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-fz_paths.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-hostkey_store.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-ipcmutex.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-local_recursive_operation.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-login_manager.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-misc.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-options.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-protect.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-remote_recursive_operation.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-site.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-site_manager.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-updater.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-updater_cert.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-xml_cert_store.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-xml_file.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-xmlfunctions.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_mac_la-fz_paths_osx.Plo
 	-rm -f Makefile
 distclean-am: clean-am distclean-compile distclean-generic \
 	distclean-tags
@@ -1110,29 +1110,29 @@ install-ps-am:
 installcheck-am:
 
 maintainer-clean: maintainer-clean-am
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-auto_ascii_files.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-buildinfo.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-cert_store.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-chmod_data.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-file_utils.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-filter.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-fz_paths.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-hostkey_store.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-ipcmutex.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-local_recursive_operation.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-login_manager.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-misc.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-options.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-protect.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-remote_recursive_operation.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-site.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-site_manager.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-updater.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-updater_cert.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-xml_cert_store.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-xml_file.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_la-xmlfunctions.Plo
-	-rm -f ./$(DEPDIR)/libfzclient_commonui_private_mac_la-fz_paths_osx.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-auto_ascii_files.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-buildinfo.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-cert_store.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-chmod_data.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-file_utils.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-filter.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-fz_paths.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-hostkey_store.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-ipcmutex.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-local_recursive_operation.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-login_manager.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-misc.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-options.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-protect.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-remote_recursive_operation.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-site.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-site_manager.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-updater.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-updater_cert.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-xml_cert_store.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-xml_file.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_la-xmlfunctions.Plo
+	-rm -f ./$(DEPDIR)/libzing_gui_commonui_private_mac_la-fz_paths_osx.Plo
 	-rm -f Makefile
 maintainer-clean-am: distclean-am maintainer-clean-generic
 

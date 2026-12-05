@@ -302,12 +302,12 @@ LIPO = @LIPO@
 LN_S = @LN_S@
 LTLIBOBJS = @LTLIBOBJS@
 LT_SYS_LIBRARY_PATH = @LT_SYS_LIBRARY_PATH@
+MAINT = @MAINT@
 MAKEINFO = @MAKEINFO@
 MANIFEST_TOOL = @MANIFEST_TOOL@
 MKDIR_P = @MKDIR_P@
 NM = @NM@
 NMEDIT = @NMEDIT@
-NSIS_64BIT = @NSIS_64BIT@
 OBJCXX = @OBJCXX@
 OBJCXXDEPMODE = @OBJCXXDEPMODE@
 OBJCXXFLAGS = @OBJCXXFLAGS@
@@ -422,7 +422,7 @@ dist_noinst_DATA =
 all: all-recursive
 
 .SUFFIXES:
-$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
+$(srcdir)/Makefile.in: @MAINTAINER_MODE_TRUE@ $(srcdir)/Makefile.am  $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
 	    *$$dep*) \
@@ -446,9 +446,9 @@ Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
 $(top_builddir)/config.status: $(top_srcdir)/configure $(CONFIG_STATUS_DEPENDENCIES)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 
-$(top_srcdir)/configure:  $(am__configure_deps)
+$(top_srcdir)/configure: @MAINTAINER_MODE_TRUE@ $(am__configure_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
-$(ACLOCAL_M4):  $(am__aclocal_m4_deps)
+$(ACLOCAL_M4): @MAINTAINER_MODE_TRUE@ $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 $(am__aclocal_m4_deps):
 
@@ -760,9 +760,9 @@ uninstall-am: uninstall-dist_resourcesDATA
 
 
 @MACAPPBUNDLE_TRUE@mac-copy-resources: $(dist_resources_DATA)
-@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/cyril"
+@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/cyril"
 @MACAPPBUNDLE_TRUE@	for i in $(dist_resources_DATA); do \
-@MACAPPBUNDLE_TRUE@		cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/cyril"; \
+@MACAPPBUNDLE_TRUE@		cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/cyril"; \
 @MACAPPBUNDLE_TRUE@	done
 
 @MACAPPBUNDLE_TRUE@	$(MAKE) -C 16x16 mac-copy-resources

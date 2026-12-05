@@ -12,13 +12,13 @@ BEGIN
         BLOCK "000004b0"
         BEGIN
             VALUE "Comments", "Version @PACKAGE_VERSION@"
-            VALUE "CompanyName", "FileZilla Project"
-            VALUE "FileDescription", "FileZilla FTP Client"
+            VALUE "CompanyName", "Zing GUI"
+            VALUE "FileDescription", "zing-gui file transfer client"
             VALUE "FileVersion", "@PACKAGE_VERSION_MAJOR@, @PACKAGE_VERSION_MINOR@, @PACKAGE_VERSION_MICRO@, @PACKAGE_VERSION_NANO@"
-            VALUE "InternalName", "FileZilla 3"
+            VALUE "InternalName", "zing-gui"
             VALUE "LegalCopyright", "Copyright (C) 2006-2026"
-            VALUE "OriginalFilename", "filezilla.exe"
-            VALUE "ProductName", "FileZilla"
+            VALUE "OriginalFilename", "zing-gui.exe"
+            VALUE "ProductName", "zing-gui"
             VALUE "ProductVersion", "@PACKAGE_VERSION_MAJOR@, @PACKAGE_VERSION_MINOR@, @PACKAGE_VERSION_MICRO@, @PACKAGE_VERSION_NANO@"
         END
     END

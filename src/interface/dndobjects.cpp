@@ -7,13 +7,13 @@
 
 wxDataFormat LocalDataObjectFormat()
 {
-	static wxDataFormat const fmt = wxDataFormat(L"FileZilla3LocalDataObject");
+	static wxDataFormat const fmt = wxDataFormat(L"ZingGuiLocalDataObject");
 	return fmt;
 }
 
 wxDataFormat RemoteDataObjectFormat()
 {
-	static wxDataFormat const fmt = wxDataFormat(L"FileZilla3RemoteDataObject");
+	static wxDataFormat const fmt = wxDataFormat(L"ZingGuiRemoteDataObject");
 	return fmt;
 }
 
@@ -293,7 +293,7 @@ std::unique_ptr<CShellExtensionInterface> CShellExtensionInterface::CreateInitia
 #endif
 
 CRemoteDataObject::CRemoteDataObject(login_manager & lim, COptionsBase & options, Site const& site, const CServerPath& path)
-	: wxDataObjectSimple(wxDataFormat(_T("FileZilla3RemoteDataObject")))
+	: wxDataObjectSimple(wxDataFormat(_T("ZingGuiRemoteDataObject")))
 	, lim_(lim)
 	, options_(options)
 	, site_(site)
@@ -303,7 +303,7 @@ CRemoteDataObject::CRemoteDataObject(login_manager & lim, COptionsBase & options
 }
 
 CRemoteDataObject::CRemoteDataObject(login_manager & lim, COptionsBase & options)
-	: wxDataObjectSimple(wxDataFormat(_T("FileZilla3RemoteDataObject")))
+	: wxDataObjectSimple(wxDataFormat(_T("ZingGuiRemoteDataObject")))
 	, lim_(lim)
 	, options_(options)
 	, m_processId(wxGetProcessId())
@@ -478,7 +478,7 @@ CLocalDataObject* FileDropTargetBase::GetLocalDataObject()
 {
 #ifdef __WXMAC__
 	auto dndmgr = CDragDropManager::Get();
-	if (dndmgr && dndmgr->dragDataObject && dndmgr->dragDataObject->GetPreferredFormat() == wxDataFormat(L"FileZilla3LocalDataObject")) {
+	if (dndmgr && dndmgr->dragDataObject && dndmgr->dragDataObject->GetPreferredFormat() == wxDataFormat(L"ZingGuiLocalDataObject")) {
 		return static_cast<CLocalDataObject *>(dndmgr->dragDataObject);
 	}
 #endif
@@ -489,7 +489,7 @@ CRemoteDataObject* FileDropTargetBase::GetRemoteDataObject()
 {
 #ifdef __WXMAC__
 	auto dndmgr = CDragDropManager::Get();
-	if (dndmgr && dndmgr->dragDataObject && dndmgr->dragDataObject->GetPreferredFormat() == wxDataFormat(L"FileZilla3RemoteDataObject")) {
+	if (dndmgr && dndmgr->dragDataObject && dndmgr->dragDataObject->GetPreferredFormat() == wxDataFormat(L"ZingGuiRemoteDataObject")) {
 		return static_cast<CRemoteDataObject *>(dndmgr->dragDataObject);
 	}
 #endif

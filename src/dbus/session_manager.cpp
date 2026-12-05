@@ -68,7 +68,7 @@ CSessionManagerImpl::CSessionManagerImpl()
 		m_state = register_client;
 
 		char pid[sizeof(unsigned long) * 8 + 10];
-		sprintf(pid, "FileZilla %lu", wxGetProcessId());
+		sprintf(pid, "zing-gui %lu", wxGetProcessId());
 		call.AddString(pid);
 		call.AddString(pid); // What's this "startup identifier"?
 

@@ -146,7 +146,7 @@ void CPowerManagementInhibitorImpl::RequestBusy()
 
 	m_state = request_busy;
 
-	call->AddString("FileZilla");
+	call->AddString("zing-gui");
 	if (m_use_gsm)
 		call->AddUnsignedInt(0);
 	call->AddString("File transfer or remote operation in progress");

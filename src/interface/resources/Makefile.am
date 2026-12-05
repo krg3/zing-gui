@@ -7,6 +7,12 @@ dist_resources_DATA = \
 	defaultfilters.xml \
 	finished.wav
 
+fdtresourcesdir = $(resourcesdir)/fdt
+dist_fdtresources_DATA = \
+	fdt/fdt.jar \
+	fdt/LICENSE.md \
+	fdt/LICENSE_GANYMED_SSH2.txt
+
 resources16dir = $(pkgdatadir)/resources/16x16
 dist_resources16_DATA = \
 	16x16/filezilla.png \
@@ -48,36 +54,40 @@ dist_noinst_DATA = \
 	windows_manifest.xml
 
 if MACAPPBUNDLE
-mac-copy-resources: $(dist_resources_DATA)
-	cp MacInfo.plist $(top_builddir)/FileZilla.app/Contents/Info.plist
-	cp $(srcdir)/FileZilla.icns $(top_builddir)/FileZilla.app/Contents/Resources/FileZilla.icns
+mac-copy-resources: $(dist_resources_DATA) $(dist_fdtresources_DATA)
+	cp MacInfo.plist $(top_builddir)/zing-gui.app/Contents/Info.plist
+	cp $(srcdir)/FileZilla.icns $(top_builddir)/zing-gui.app/Contents/Resources/FileZilla.icns
 
 	for i in $(dist_resources_DATA); \
-		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources"; \
+		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources"; \
 	done
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/16x16"
+	$(MKDIR_P) "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/fdt"
+	for i in $(dist_fdtresources_DATA); do \
+		cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/fdt" || exit 1; \
+	done
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/16x16"
 	for i in $(dist_resources16_DATA); \
-		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/16x16"; \
+		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/16x16"; \
 	done
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/20x20"
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/20x20"
 	for i in $(dist_resources20_DATA); \
-		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/20x20"; \
+		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/20x20"; \
 	done
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/24x24"
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/24x24"
 	for i in $(dist_resources24_DATA); \
-		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/24x24"; \
+		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/24x24"; \
 	done
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/32x32"
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/32x32"
 	for i in $(dist_resources32_DATA); \
-		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/32x32"; \
+		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/32x32"; \
 	done
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/48x48"
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/48x48"
 	for i in $(dist_resources48_DATA); \
-		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/48x48"; \
+		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/48x48"; \
 	done
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/480x480"
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/480x480"
 	for i in $(dist_resources480_DATA); \
-		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/480x480"; \
+		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/480x480"; \
 	done
 
 	$(MAKE) -C classic mac-copy-resources
@@ -89,17 +99,22 @@ mac-copy-resources: $(dist_resources_DATA)
 	$(MAKE) -C tango mac-copy-resources
 endif
 
-pixmapsdir = $(datadir)/pixmaps
-pixmaps_DATA = 48x48/filezilla.png
+EXTRA_DIST = filezilla.svg
 
-hicolorapps16dir = $(datadir)/icons/hicolor/16x16/apps
-hicolorapps16_DATA = 16x16/filezilla.png
-hicolorapps32dir = $(datadir)/icons/hicolor/32x32/apps
-hicolorapps32_DATA = 32x32/filezilla.png
-hicolorapps48dir = $(datadir)/icons/hicolor/48x48/apps
-hicolorapps48_DATA = 48x48/filezilla.png
-hicolorapps480dir = $(datadir)/icons/hicolor/480x480/apps
-hicolorapps480_DATA = 480x480/filezilla.png
+hicolor = $(DESTDIR)$(datadir)/icons/hicolor
+icon_sizes = 16x16 32x32 48x48 480x480
 
-scalabledir = $(datadir)/icons/hicolor/scalable/apps
-dist_scalable_DATA = filezilla.svg
+install-data-local:
+	for size in $(icon_sizes); do \
+	  $(MKDIR_P) "$(hicolor)/$$size/apps" || exit 1; \
+	  $(INSTALL_DATA) "$(srcdir)/$$size/filezilla.png" "$(hicolor)/$$size/apps/zing-gui.png" || exit 1; \
+	done
+	$(MKDIR_P) "$(hicolor)/scalable/apps" "$(DESTDIR)$(datadir)/pixmaps"
+	$(INSTALL_DATA) "$(srcdir)/filezilla.svg" "$(hicolor)/scalable/apps/zing-gui.svg"
+	$(INSTALL_DATA) "$(srcdir)/48x48/filezilla.png" "$(DESTDIR)$(datadir)/pixmaps/zing-gui.png"
+
+uninstall-local:
+	for size in $(icon_sizes); do \
+	  rm -f "$(hicolor)/$$size/apps/zing-gui.png" || exit 1; \
+	done
+	rm -f "$(hicolor)/scalable/apps/zing-gui.svg" "$(DESTDIR)$(datadir)/pixmaps/zing-gui.png"

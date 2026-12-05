@@ -23,12 +23,12 @@ docsdir = $(pkgdatadir)/docs
 
 dist_docs_DATA = docs/fzdefaults.xml.example
 
-dist_man1_MANS = docs/filezilla.man
-dist_man5_MANS = docs/fzdefaults.xml.man
+dist_man1_MANS = docs/zing-gui.man
+dist_man5_MANS = docs/zing-gui-defaults.man
 
 if !LOCALES_ONLY
 if MACAPPBUNDLE
 clean-local:
-	rm -rf FileZilla.app
+	rm -rf zing-gui.app
 endif
 endif

@@ -37,12 +37,12 @@ dist_resources48_DATA = 48x48/ascii.png \
 
 if MACAPPBUNDLE
 mac-copy-resources: $(dist_resources_DATA)
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/sun/48x48";
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/sun/48x48";
 	for i in $(dist_resources48_DATA); do \
-	  cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/sun/48x48"; \
+	  cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/sun/48x48"; \
 	done
 	for i in $(dist_resources_DATA); do \
-	  cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/sun"; \
+	  cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/sun"; \
 	done
 endif
 

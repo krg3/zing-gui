@@ -119,7 +119,7 @@ DIST_COMMON = $(srcdir)/Makefile.am $(dist_appdata_DATA) \
 	$(am__DIST_COMMON)
 mkinstalldirs = $(install_sh) -d
 CONFIG_HEADER = $(top_builddir)/config/config.h
-CONFIG_CLEAN_FILES = install.nsi makezip.sh
+CONFIG_CLEAN_FILES =
 CONFIG_CLEAN_VPATH_FILES =
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
@@ -171,8 +171,7 @@ am__installdirs = "$(DESTDIR)$(appdatadir)" \
 DATA = $(dist_appdata_DATA) $(dist_desktopentry_DATA) \
 	$(dist_noinst_DATA) $(noinst_DATA)
 am__tagged_files = $(HEADERS) $(SOURCES) $(TAGS_FILES) $(LISP)
-am__DIST_COMMON = $(srcdir)/Makefile.in $(srcdir)/install.nsi.in \
-	$(srcdir)/makezip.sh.in
+am__DIST_COMMON = $(srcdir)/Makefile.in
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
 ACLOCAL = @ACLOCAL@
 AMTAR = @AMTAR@
@@ -248,12 +247,12 @@ LIPO = @LIPO@
 LN_S = @LN_S@
 LTLIBOBJS = @LTLIBOBJS@
 LT_SYS_LIBRARY_PATH = @LT_SYS_LIBRARY_PATH@
+MAINT = @MAINT@
 MAKEINFO = @MAKEINFO@
 MANIFEST_TOOL = @MANIFEST_TOOL@
 MKDIR_P = @MKDIR_P@
 NM = @NM@
 NMEDIT = @NMEDIT@
-NSIS_64BIT = @NSIS_64BIT@
 OBJCXX = @OBJCXX@
 OBJCXXDEPMODE = @OBJCXXDEPMODE@
 OBJCXXFLAGS = @OBJCXXFLAGS@
@@ -373,19 +372,20 @@ dist_noinst_DATA = install.nsi.in \
 		UAC_unicode.dll.txt \
 		uninstall.ico
 
+EXTRA_DIST = make-windows-installer.py zing-gui.nsi
 @MAKENSISSCRIPT_TRUE@noinst_DATA = $(MAYBE_LANGFILES) \
 @MAKENSISSCRIPT_TRUE@	libtoolexecutablesubdir.nsh \
 @MAKENSISSCRIPT_TRUE@	dll_gui_install.nsh
 @LOCALES_TRUE@@MAKENSISSCRIPT_TRUE@MAYBE_LANGFILES = installlangfiles.nsh uninstalllangfiles.nsh
 @MAKENSISSCRIPT_TRUE@CLEANFILES = installlangfiles.nsh uninstalllangfiles.nsh libtoolexecutablesubdir.nsh dll_gui_install.nsh dll_gui_uninstall.nsh
 desktopentrydir = $(datadir)/applications
-dist_desktopentry_DATA = filezilla.desktop
+dist_desktopentry_DATA = zing-gui.desktop
 appdatadir = $(datadir)/appdata
-dist_appdata_DATA = filezilla.appdata.xml
+dist_appdata_DATA = zing-gui.appdata.xml
 all: all-am
 
 .SUFFIXES:
-$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
+$(srcdir)/Makefile.in: @MAINTAINER_MODE_TRUE@ $(srcdir)/Makefile.am  $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
 	    *$$dep*) \
@@ -409,15 +409,11 @@ Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
 $(top_builddir)/config.status: $(top_srcdir)/configure $(CONFIG_STATUS_DEPENDENCIES)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 
-$(top_srcdir)/configure:  $(am__configure_deps)
+$(top_srcdir)/configure: @MAINTAINER_MODE_TRUE@ $(am__configure_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
-$(ACLOCAL_M4):  $(am__aclocal_m4_deps)
+$(ACLOCAL_M4): @MAINTAINER_MODE_TRUE@ $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 $(am__aclocal_m4_deps):
-install.nsi: $(top_builddir)/config.status $(srcdir)/install.nsi.in
-	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
-makezip.sh: $(top_builddir)/config.status $(srcdir)/makezip.sh.in
-	cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@
 
 mostlyclean-libtool:
 	-rm -f *.lo

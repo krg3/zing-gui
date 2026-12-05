@@ -98,8 +98,8 @@ void COptionsPageLanguage::GetLocales()
 	wxDir dir(localesDir.GetPath());
 	wxString locale;
 	for (bool found = dir.GetFirst(&locale); found; found = dir.GetNext(&locale)) {
-		if (!wxFileName::FileExists(localesDir.GetPath() + locale + _T("/filezilla.mo"))) {
-			if (!wxFileName::FileExists(localesDir.GetPath() + locale + _T("/LC_MESSAGES/filezilla.mo"))) {
+		if (!wxFileName::FileExists(localesDir.GetPath() + locale + _T("/zing-gui.mo"))) {
+			if (!wxFileName::FileExists(localesDir.GetPath() + locale + _T("/LC_MESSAGES/zing-gui.mo"))) {
 				continue;
 			}
 		}

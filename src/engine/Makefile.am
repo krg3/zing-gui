@@ -2,14 +2,14 @@ AUTOMAKE_OPTIONS = subdir-objects
 
 EXTRA_DIST = ZingFdtLauncher.java
 
-lib_LTLIBRARIES = libfzclient-private.la
+lib_LTLIBRARIES = libzing-gui-private.la
 
-libfzclient_private_la_CPPFLAGS = -I$(top_builddir)/config
-libfzclient_private_la_CPPFLAGS += $(LIBFILEZILLA_CFLAGS)
-libfzclient_private_la_CPPFLAGS += $(LIBFZSSH_CFLAGS)
-libfzclient_private_la_CPPFLAGS += -DBUILDING_FILEZILLA
+libzing_gui_private_la_CPPFLAGS = -I$(top_builddir)/config
+libzing_gui_private_la_CPPFLAGS += $(LIBFILEZILLA_CFLAGS)
+libzing_gui_private_la_CPPFLAGS += $(LIBFZSSH_CFLAGS)
+libzing_gui_private_la_CPPFLAGS += -DBUILDING_FILEZILLA
 
-libfzclient_private_la_SOURCES = \
+libzing_gui_private_la_SOURCES = \
 		activity_logger.cpp \
 		activity_logger_layer.cpp \
 		commands.cpp \
@@ -65,7 +65,7 @@ noinst_HEADERS = \
 		tls.h
 
 if ENABLE_FTP
-libfzclient_private_la_SOURCES += \
+libzing_gui_private_la_SOURCES += \
 		ftp/chmod.cpp \
 		ftp/cwd.cpp \
 		ftp/delete.cpp \
@@ -97,7 +97,7 @@ noinst_HEADERS += \
 endif
 
 if ENABLE_SFTP
-libfzclient_private_la_SOURCES += \
+libzing_gui_private_la_SOURCES += \
 		fdtfiletransfer.cpp \
 		sftp/chmod.cpp \
 		sftp/connect.cpp \
@@ -124,7 +124,7 @@ noinst_HEADERS += \
 endif
 
 if ENABLE_STORJ
-libfzclient_private_la_SOURCES += \
+libzing_gui_private_la_SOURCES += \
 		storj/connect.cpp \
 		storj/delete.cpp \
 		storj/file_transfer.cpp \
@@ -147,16 +147,16 @@ noinst_HEADERS += \
 endif
 
 if !HAVE_LIBPUGIXML
-libfzclient_private_la_SOURCES += ../pugixml/pugixml.cpp
+libzing_gui_private_la_SOURCES += ../pugixml/pugixml.cpp
 endif
 
-libfzclient_private_la_CXXFLAGS = -fvisibility=hidden
-libfzclient_private_la_LDFLAGS = -no-undefined -release $(ENGINE_VERSION_MAJOR).$(ENGINE_VERSION_MINOR).$(ENGINE_VERSION_MICRO)
-libfzclient_private_la_LDFLAGS += $(LIBFZSSH_LIBS) $(LIBFILEZILLA_LIBS)
-libfzclient_private_la_LDFLAGS += $(IDN_LIB)
+libzing_gui_private_la_CXXFLAGS = -fvisibility=hidden
+libzing_gui_private_la_LDFLAGS = -no-undefined -release $(ENGINE_VERSION_MAJOR).$(ENGINE_VERSION_MINOR).$(ENGINE_VERSION_MICRO)
+libzing_gui_private_la_LDFLAGS += $(LIBFZSSH_LIBS) $(LIBFILEZILLA_LIBS)
+libzing_gui_private_la_LDFLAGS += $(IDN_LIB)
 
 if FZ_MAC
-libfzclient_private_la_LDFLAGS += -framework CoreServices
+libzing_gui_private_la_LDFLAGS += -framework CoreServices
 endif
 
 CLEANFILES = filezilla.h.gch
@@ -169,7 +169,7 @@ BUILT_SOURCES = filezilla.h.gch
 -include ./$(DEPDIR)/filezilla.Po
 
 filezilla.h.gch: filezilla.h
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libfzclient_private_la_CPPFLAGS) $(CPPFLAGS) $(libfzclient_private_la_CXXFLAGS) $(CXXFLAGS) -MT $@ -MD -MP -MF "$(DEPDIR)/filezilla.Tpo" -c -o $@ $<; \
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libzing_gui_private_la_CPPFLAGS) $(CPPFLAGS) $(libzing_gui_private_la_CXXFLAGS) $(CXXFLAGS) -MT $@ -MD -MP -MF "$(DEPDIR)/filezilla.Tpo" -c -o $@ $<; \
 	then mv -f "$(DEPDIR)/filezilla.Tpo" "$(DEPDIR)/filezilla.Po"; else rm -f "$(DEPDIR)/filezilla.Tpo"; exit 1; fi
 
 endif

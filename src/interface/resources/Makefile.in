@@ -114,11 +114,11 @@ am__aclocal_m4_deps = $(top_srcdir)/m4/ax_append_flag.m4 \
 	$(top_srcdir)/m4/wxwin.m4 $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
-DIST_COMMON = $(srcdir)/Makefile.am $(dist_noinst_DATA) \
-	$(dist_resources_DATA) $(dist_resources16_DATA) \
-	$(dist_resources20_DATA) $(dist_resources24_DATA) \
-	$(dist_resources32_DATA) $(dist_resources48_DATA) \
-	$(dist_resources480_DATA) $(dist_scalable_DATA) \
+DIST_COMMON = $(srcdir)/Makefile.am $(dist_fdtresources_DATA) \
+	$(dist_noinst_DATA) $(dist_resources_DATA) \
+	$(dist_resources16_DATA) $(dist_resources20_DATA) \
+	$(dist_resources24_DATA) $(dist_resources32_DATA) \
+	$(dist_resources48_DATA) $(dist_resources480_DATA) \
 	$(am__DIST_COMMON)
 mkinstalldirs = $(install_sh) -d
 CONFIG_HEADER = $(top_builddir)/config/config.h
@@ -177,21 +177,16 @@ am__uninstall_files_from_dir = { \
   || { echo " ( cd '$$dir' && rm -f" $$files ")"; \
        $(am__cd) "$$dir" && echo $$files | $(am__xargs_n) 40 $(am__rm_f); }; \
   }
-am__installdirs = "$(DESTDIR)$(resourcesdir)" \
-	"$(DESTDIR)$(resources16dir)" "$(DESTDIR)$(resources20dir)" \
-	"$(DESTDIR)$(resources24dir)" "$(DESTDIR)$(resources32dir)" \
-	"$(DESTDIR)$(resources48dir)" "$(DESTDIR)$(resources480dir)" \
-	"$(DESTDIR)$(scalabledir)" "$(DESTDIR)$(hicolorapps16dir)" \
-	"$(DESTDIR)$(hicolorapps32dir)" \
-	"$(DESTDIR)$(hicolorapps48dir)" \
-	"$(DESTDIR)$(hicolorapps480dir)" "$(DESTDIR)$(pixmapsdir)"
-DATA = $(dist_noinst_DATA) $(dist_resources_DATA) \
-	$(dist_resources16_DATA) $(dist_resources20_DATA) \
-	$(dist_resources24_DATA) $(dist_resources32_DATA) \
-	$(dist_resources48_DATA) $(dist_resources480_DATA) \
-	$(dist_scalable_DATA) $(hicolorapps16_DATA) \
-	$(hicolorapps32_DATA) $(hicolorapps48_DATA) \
-	$(hicolorapps480_DATA) $(nodist_noinst_DATA) $(pixmaps_DATA)
+am__installdirs = "$(DESTDIR)$(fdtresourcesdir)" \
+	"$(DESTDIR)$(resourcesdir)" "$(DESTDIR)$(resources16dir)" \
+	"$(DESTDIR)$(resources20dir)" "$(DESTDIR)$(resources24dir)" \
+	"$(DESTDIR)$(resources32dir)" "$(DESTDIR)$(resources48dir)" \
+	"$(DESTDIR)$(resources480dir)"
+DATA = $(dist_fdtresources_DATA) $(dist_noinst_DATA) \
+	$(dist_resources_DATA) $(dist_resources16_DATA) \
+	$(dist_resources20_DATA) $(dist_resources24_DATA) \
+	$(dist_resources32_DATA) $(dist_resources48_DATA) \
+	$(dist_resources480_DATA) $(nodist_noinst_DATA)
 RECURSIVE_CLEAN_TARGETS = mostlyclean-recursive clean-recursive	\
   distclean-recursive maintainer-clean-recursive
 am__recursive_targets = \
@@ -320,12 +315,12 @@ LIPO = @LIPO@
 LN_S = @LN_S@
 LTLIBOBJS = @LTLIBOBJS@
 LT_SYS_LIBRARY_PATH = @LT_SYS_LIBRARY_PATH@
+MAINT = @MAINT@
 MAKEINFO = @MAKEINFO@
 MANIFEST_TOOL = @MANIFEST_TOOL@
 MKDIR_P = @MKDIR_P@
 NM = @NM@
 NMEDIT = @NMEDIT@
-NSIS_64BIT = @NSIS_64BIT@
 OBJCXX = @OBJCXX@
 OBJCXXDEPMODE = @OBJCXXDEPMODE@
 OBJCXXFLAGS = @OBJCXXFLAGS@
@@ -440,6 +435,12 @@ dist_resources_DATA = \
 	defaultfilters.xml \
 	finished.wav
 
+fdtresourcesdir = $(resourcesdir)/fdt
+dist_fdtresources_DATA = \
+	fdt/fdt.jar \
+	fdt/LICENSE.md \
+	fdt/LICENSE_GANYMED_SSH2.txt
+
 resources16dir = $(pkgdatadir)/resources/16x16
 dist_resources16_DATA = \
 	16x16/filezilla.png \
@@ -466,22 +467,13 @@ dist_noinst_DATA = \
 	version.rc.in \
 	windows_manifest.xml
 
-pixmapsdir = $(datadir)/pixmaps
-pixmaps_DATA = 48x48/filezilla.png
-hicolorapps16dir = $(datadir)/icons/hicolor/16x16/apps
-hicolorapps16_DATA = 16x16/filezilla.png
-hicolorapps32dir = $(datadir)/icons/hicolor/32x32/apps
-hicolorapps32_DATA = 32x32/filezilla.png
-hicolorapps48dir = $(datadir)/icons/hicolor/48x48/apps
-hicolorapps48_DATA = 48x48/filezilla.png
-hicolorapps480dir = $(datadir)/icons/hicolor/480x480/apps
-hicolorapps480_DATA = 480x480/filezilla.png
-scalabledir = $(datadir)/icons/hicolor/scalable/apps
-dist_scalable_DATA = filezilla.svg
+EXTRA_DIST = filezilla.svg
+hicolor = $(DESTDIR)$(datadir)/icons/hicolor
+icon_sizes = 16x16 32x32 48x48 480x480
 all: all-recursive
 
 .SUFFIXES:
-$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
+$(srcdir)/Makefile.in: @MAINTAINER_MODE_TRUE@ $(srcdir)/Makefile.am  $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
 	    *$$dep*) \
@@ -505,9 +497,9 @@ Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
 $(top_builddir)/config.status: $(top_srcdir)/configure $(CONFIG_STATUS_DEPENDENCIES)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 
-$(top_srcdir)/configure:  $(am__configure_deps)
+$(top_srcdir)/configure: @MAINTAINER_MODE_TRUE@ $(am__configure_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
-$(ACLOCAL_M4):  $(am__aclocal_m4_deps)
+$(ACLOCAL_M4): @MAINTAINER_MODE_TRUE@ $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 $(am__aclocal_m4_deps):
 version.rc: $(top_builddir)/config.status $(srcdir)/version.rc.in
@@ -520,6 +512,27 @@ mostlyclean-libtool:
 
 clean-libtool:
 	-rm -rf .libs _libs
+install-dist_fdtresourcesDATA: $(dist_fdtresources_DATA)
+	@$(NORMAL_INSTALL)
+	@list='$(dist_fdtresources_DATA)'; test -n "$(fdtresourcesdir)" || list=; \
+	if test -n "$$list"; then \
+	  echo " $(MKDIR_P) '$(DESTDIR)$(fdtresourcesdir)'"; \
+	  $(MKDIR_P) "$(DESTDIR)$(fdtresourcesdir)" || exit 1; \
+	fi; \
+	for p in $$list; do \
+	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+	  echo "$$d$$p"; \
+	done | $(am__base_list) | \
+	while read files; do \
+	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(fdtresourcesdir)'"; \
+	  $(INSTALL_DATA) $$files "$(DESTDIR)$(fdtresourcesdir)" || exit $$?; \
+	done
+
+uninstall-dist_fdtresourcesDATA:
+	@$(NORMAL_UNINSTALL)
+	@list='$(dist_fdtresources_DATA)'; test -n "$(fdtresourcesdir)" || list=; \
+	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
+	dir='$(DESTDIR)$(fdtresourcesdir)'; $(am__uninstall_files_from_dir)
 install-dist_resourcesDATA: $(dist_resources_DATA)
 	@$(NORMAL_INSTALL)
 	@list='$(dist_resources_DATA)'; test -n "$(resourcesdir)" || list=; \
@@ -667,132 +680,6 @@ uninstall-dist_resources480DATA:
 	@list='$(dist_resources480_DATA)'; test -n "$(resources480dir)" || list=; \
 	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
 	dir='$(DESTDIR)$(resources480dir)'; $(am__uninstall_files_from_dir)
-install-dist_scalableDATA: $(dist_scalable_DATA)
-	@$(NORMAL_INSTALL)
-	@list='$(dist_scalable_DATA)'; test -n "$(scalabledir)" || list=; \
-	if test -n "$$list"; then \
-	  echo " $(MKDIR_P) '$(DESTDIR)$(scalabledir)'"; \
-	  $(MKDIR_P) "$(DESTDIR)$(scalabledir)" || exit 1; \
-	fi; \
-	for p in $$list; do \
-	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
-	  echo "$$d$$p"; \
-	done | $(am__base_list) | \
-	while read files; do \
-	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(scalabledir)'"; \
-	  $(INSTALL_DATA) $$files "$(DESTDIR)$(scalabledir)" || exit $$?; \
-	done
-
-uninstall-dist_scalableDATA:
-	@$(NORMAL_UNINSTALL)
-	@list='$(dist_scalable_DATA)'; test -n "$(scalabledir)" || list=; \
-	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
-	dir='$(DESTDIR)$(scalabledir)'; $(am__uninstall_files_from_dir)
-install-hicolorapps16DATA: $(hicolorapps16_DATA)
-	@$(NORMAL_INSTALL)
-	@list='$(hicolorapps16_DATA)'; test -n "$(hicolorapps16dir)" || list=; \
-	if test -n "$$list"; then \
-	  echo " $(MKDIR_P) '$(DESTDIR)$(hicolorapps16dir)'"; \
-	  $(MKDIR_P) "$(DESTDIR)$(hicolorapps16dir)" || exit 1; \
-	fi; \
-	for p in $$list; do \
-	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
-	  echo "$$d$$p"; \
-	done | $(am__base_list) | \
-	while read files; do \
-	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(hicolorapps16dir)'"; \
-	  $(INSTALL_DATA) $$files "$(DESTDIR)$(hicolorapps16dir)" || exit $$?; \
-	done
-
-uninstall-hicolorapps16DATA:
-	@$(NORMAL_UNINSTALL)
-	@list='$(hicolorapps16_DATA)'; test -n "$(hicolorapps16dir)" || list=; \
-	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
-	dir='$(DESTDIR)$(hicolorapps16dir)'; $(am__uninstall_files_from_dir)
-install-hicolorapps32DATA: $(hicolorapps32_DATA)
-	@$(NORMAL_INSTALL)
-	@list='$(hicolorapps32_DATA)'; test -n "$(hicolorapps32dir)" || list=; \
-	if test -n "$$list"; then \
-	  echo " $(MKDIR_P) '$(DESTDIR)$(hicolorapps32dir)'"; \
-	  $(MKDIR_P) "$(DESTDIR)$(hicolorapps32dir)" || exit 1; \
-	fi; \
-	for p in $$list; do \
-	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
-	  echo "$$d$$p"; \
-	done | $(am__base_list) | \
-	while read files; do \
-	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(hicolorapps32dir)'"; \
-	  $(INSTALL_DATA) $$files "$(DESTDIR)$(hicolorapps32dir)" || exit $$?; \
-	done
-
-uninstall-hicolorapps32DATA:
-	@$(NORMAL_UNINSTALL)
-	@list='$(hicolorapps32_DATA)'; test -n "$(hicolorapps32dir)" || list=; \
-	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
-	dir='$(DESTDIR)$(hicolorapps32dir)'; $(am__uninstall_files_from_dir)
-install-hicolorapps48DATA: $(hicolorapps48_DATA)
-	@$(NORMAL_INSTALL)
-	@list='$(hicolorapps48_DATA)'; test -n "$(hicolorapps48dir)" || list=; \
-	if test -n "$$list"; then \
-	  echo " $(MKDIR_P) '$(DESTDIR)$(hicolorapps48dir)'"; \
-	  $(MKDIR_P) "$(DESTDIR)$(hicolorapps48dir)" || exit 1; \
-	fi; \
-	for p in $$list; do \
-	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
-	  echo "$$d$$p"; \
-	done | $(am__base_list) | \
-	while read files; do \
-	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(hicolorapps48dir)'"; \
-	  $(INSTALL_DATA) $$files "$(DESTDIR)$(hicolorapps48dir)" || exit $$?; \
-	done
-
-uninstall-hicolorapps48DATA:
-	@$(NORMAL_UNINSTALL)
-	@list='$(hicolorapps48_DATA)'; test -n "$(hicolorapps48dir)" || list=; \
-	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
-	dir='$(DESTDIR)$(hicolorapps48dir)'; $(am__uninstall_files_from_dir)
-install-hicolorapps480DATA: $(hicolorapps480_DATA)
-	@$(NORMAL_INSTALL)
-	@list='$(hicolorapps480_DATA)'; test -n "$(hicolorapps480dir)" || list=; \
-	if test -n "$$list"; then \
-	  echo " $(MKDIR_P) '$(DESTDIR)$(hicolorapps480dir)'"; \
-	  $(MKDIR_P) "$(DESTDIR)$(hicolorapps480dir)" || exit 1; \
-	fi; \
-	for p in $$list; do \
-	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
-	  echo "$$d$$p"; \
-	done | $(am__base_list) | \
-	while read files; do \
-	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(hicolorapps480dir)'"; \
-	  $(INSTALL_DATA) $$files "$(DESTDIR)$(hicolorapps480dir)" || exit $$?; \
-	done
-
-uninstall-hicolorapps480DATA:
-	@$(NORMAL_UNINSTALL)
-	@list='$(hicolorapps480_DATA)'; test -n "$(hicolorapps480dir)" || list=; \
-	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
-	dir='$(DESTDIR)$(hicolorapps480dir)'; $(am__uninstall_files_from_dir)
-install-pixmapsDATA: $(pixmaps_DATA)
-	@$(NORMAL_INSTALL)
-	@list='$(pixmaps_DATA)'; test -n "$(pixmapsdir)" || list=; \
-	if test -n "$$list"; then \
-	  echo " $(MKDIR_P) '$(DESTDIR)$(pixmapsdir)'"; \
-	  $(MKDIR_P) "$(DESTDIR)$(pixmapsdir)" || exit 1; \
-	fi; \
-	for p in $$list; do \
-	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
-	  echo "$$d$$p"; \
-	done | $(am__base_list) | \
-	while read files; do \
-	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(pixmapsdir)'"; \
-	  $(INSTALL_DATA) $$files "$(DESTDIR)$(pixmapsdir)" || exit $$?; \
-	done
-
-uninstall-pixmapsDATA:
-	@$(NORMAL_UNINSTALL)
-	@list='$(pixmaps_DATA)'; test -n "$(pixmapsdir)" || list=; \
-	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
-	dir='$(DESTDIR)$(pixmapsdir)'; $(am__uninstall_files_from_dir)
 
 # This directory's subdirectories are mostly independent; you can cd
 # into them and run 'make' without going through this Makefile.
@@ -955,7 +842,7 @@ check: check-recursive
 all-am: Makefile $(DATA)
 installdirs: installdirs-recursive
 installdirs-am:
-	for dir in "$(DESTDIR)$(resourcesdir)" "$(DESTDIR)$(resources16dir)" "$(DESTDIR)$(resources20dir)" "$(DESTDIR)$(resources24dir)" "$(DESTDIR)$(resources32dir)" "$(DESTDIR)$(resources48dir)" "$(DESTDIR)$(resources480dir)" "$(DESTDIR)$(scalabledir)" "$(DESTDIR)$(hicolorapps16dir)" "$(DESTDIR)$(hicolorapps32dir)" "$(DESTDIR)$(hicolorapps48dir)" "$(DESTDIR)$(hicolorapps480dir)" "$(DESTDIR)$(pixmapsdir)"; do \
+	for dir in "$(DESTDIR)$(fdtresourcesdir)" "$(DESTDIR)$(resourcesdir)" "$(DESTDIR)$(resources16dir)" "$(DESTDIR)$(resources20dir)" "$(DESTDIR)$(resources24dir)" "$(DESTDIR)$(resources32dir)" "$(DESTDIR)$(resources48dir)" "$(DESTDIR)$(resources480dir)"; do \
 	  test -z "$$dir" || $(MKDIR_P) "$$dir"; \
 	done
 install: install-recursive
@@ -1009,13 +896,11 @@ info: info-recursive
 
 info-am:
 
-install-data-am: install-dist_resources16DATA \
-	install-dist_resources20DATA install-dist_resources24DATA \
-	install-dist_resources32DATA install-dist_resources480DATA \
-	install-dist_resources48DATA install-dist_resourcesDATA \
-	install-dist_scalableDATA install-hicolorapps16DATA \
-	install-hicolorapps32DATA install-hicolorapps480DATA \
-	install-hicolorapps48DATA install-pixmapsDATA
+install-data-am: install-data-local install-dist_fdtresourcesDATA \
+	install-dist_resources16DATA install-dist_resources20DATA \
+	install-dist_resources24DATA install-dist_resources32DATA \
+	install-dist_resources480DATA install-dist_resources48DATA \
+	install-dist_resourcesDATA
 
 install-dvi: install-dvi-recursive
 
@@ -1059,13 +944,11 @@ ps: ps-recursive
 
 ps-am:
 
-uninstall-am: uninstall-dist_resources16DATA \
-	uninstall-dist_resources20DATA uninstall-dist_resources24DATA \
-	uninstall-dist_resources32DATA uninstall-dist_resources480DATA \
-	uninstall-dist_resources48DATA uninstall-dist_resourcesDATA \
-	uninstall-dist_scalableDATA uninstall-hicolorapps16DATA \
-	uninstall-hicolorapps32DATA uninstall-hicolorapps480DATA \
-	uninstall-hicolorapps48DATA uninstall-pixmapsDATA
+uninstall-am: uninstall-dist_fdtresourcesDATA \
+	uninstall-dist_resources16DATA uninstall-dist_resources20DATA \
+	uninstall-dist_resources24DATA uninstall-dist_resources32DATA \
+	uninstall-dist_resources480DATA uninstall-dist_resources48DATA \
+	uninstall-dist_resourcesDATA uninstall-local
 
 .MAKE: $(am__recursive_targets) install-am install-strip
 
@@ -1074,26 +957,23 @@ uninstall-am: uninstall-dist_resources16DATA \
 	ctags-am distclean distclean-generic distclean-libtool \
 	distclean-tags distdir dvi dvi-am html html-am info info-am \
 	install install-am install-data install-data-am \
+	install-data-local install-dist_fdtresourcesDATA \
 	install-dist_resources16DATA install-dist_resources20DATA \
 	install-dist_resources24DATA install-dist_resources32DATA \
 	install-dist_resources480DATA install-dist_resources48DATA \
-	install-dist_resourcesDATA install-dist_scalableDATA \
-	install-dvi install-dvi-am install-exec install-exec-am \
-	install-hicolorapps16DATA install-hicolorapps32DATA \
-	install-hicolorapps480DATA install-hicolorapps48DATA \
-	install-html install-html-am install-info install-info-am \
-	install-man install-pdf install-pdf-am install-pixmapsDATA \
-	install-ps install-ps-am install-strip installcheck \
-	installcheck-am installdirs installdirs-am maintainer-clean \
-	maintainer-clean-generic mostlyclean mostlyclean-generic \
-	mostlyclean-libtool pdf pdf-am ps ps-am tags tags-am uninstall \
-	uninstall-am uninstall-dist_resources16DATA \
+	install-dist_resourcesDATA install-dvi install-dvi-am \
+	install-exec install-exec-am install-html install-html-am \
+	install-info install-info-am install-man install-pdf \
+	install-pdf-am install-ps install-ps-am install-strip \
+	installcheck installcheck-am installdirs installdirs-am \
+	maintainer-clean maintainer-clean-generic mostlyclean \
+	mostlyclean-generic mostlyclean-libtool pdf pdf-am ps ps-am \
+	tags tags-am uninstall uninstall-am \
+	uninstall-dist_fdtresourcesDATA uninstall-dist_resources16DATA \
 	uninstall-dist_resources20DATA uninstall-dist_resources24DATA \
 	uninstall-dist_resources32DATA uninstall-dist_resources480DATA \
 	uninstall-dist_resources48DATA uninstall-dist_resourcesDATA \
-	uninstall-dist_scalableDATA uninstall-hicolorapps16DATA \
-	uninstall-hicolorapps32DATA uninstall-hicolorapps480DATA \
-	uninstall-hicolorapps48DATA uninstall-pixmapsDATA
+	uninstall-local
 
 .PRECIOUS: Makefile
 
@@ -1104,36 +984,40 @@ uninstall-am: uninstall-dist_resources16DATA \
 @USE_RESOURCEFILE_TRUE@	@if [ -f $@ ]; then rm $@; fi
 @USE_RESOURCEFILE_TRUE@	mv $@~ $@
 
-@MACAPPBUNDLE_TRUE@mac-copy-resources: $(dist_resources_DATA)
-@MACAPPBUNDLE_TRUE@	cp MacInfo.plist $(top_builddir)/FileZilla.app/Contents/Info.plist
-@MACAPPBUNDLE_TRUE@	cp $(srcdir)/FileZilla.icns $(top_builddir)/FileZilla.app/Contents/Resources/FileZilla.icns
+@MACAPPBUNDLE_TRUE@mac-copy-resources: $(dist_resources_DATA) $(dist_fdtresources_DATA)
+@MACAPPBUNDLE_TRUE@	cp MacInfo.plist $(top_builddir)/zing-gui.app/Contents/Info.plist
+@MACAPPBUNDLE_TRUE@	cp $(srcdir)/FileZilla.icns $(top_builddir)/zing-gui.app/Contents/Resources/FileZilla.icns
 
 @MACAPPBUNDLE_TRUE@	for i in $(dist_resources_DATA); \
-@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources"; \
+@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources"; \
 @MACAPPBUNDLE_TRUE@	done
-@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/16x16"
+@MACAPPBUNDLE_TRUE@	$(MKDIR_P) "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/fdt"
+@MACAPPBUNDLE_TRUE@	for i in $(dist_fdtresources_DATA); do \
+@MACAPPBUNDLE_TRUE@		cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/fdt" || exit 1; \
+@MACAPPBUNDLE_TRUE@	done
+@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/16x16"
 @MACAPPBUNDLE_TRUE@	for i in $(dist_resources16_DATA); \
-@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/16x16"; \
+@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/16x16"; \
 @MACAPPBUNDLE_TRUE@	done
-@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/20x20"
+@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/20x20"
 @MACAPPBUNDLE_TRUE@	for i in $(dist_resources20_DATA); \
-@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/20x20"; \
+@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/20x20"; \
 @MACAPPBUNDLE_TRUE@	done
-@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/24x24"
+@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/24x24"
 @MACAPPBUNDLE_TRUE@	for i in $(dist_resources24_DATA); \
-@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/24x24"; \
+@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/24x24"; \
 @MACAPPBUNDLE_TRUE@	done
-@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/32x32"
+@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/32x32"
 @MACAPPBUNDLE_TRUE@	for i in $(dist_resources32_DATA); \
-@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/32x32"; \
+@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/32x32"; \
 @MACAPPBUNDLE_TRUE@	done
-@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/48x48"
+@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/48x48"
 @MACAPPBUNDLE_TRUE@	for i in $(dist_resources48_DATA); \
-@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/48x48"; \
+@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/48x48"; \
 @MACAPPBUNDLE_TRUE@	done
-@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/480x480"
+@MACAPPBUNDLE_TRUE@	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/480x480"
 @MACAPPBUNDLE_TRUE@	for i in $(dist_resources480_DATA); \
-@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/480x480"; \
+@MACAPPBUNDLE_TRUE@		do cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/480x480"; \
 @MACAPPBUNDLE_TRUE@	done
 
 @MACAPPBUNDLE_TRUE@	$(MAKE) -C classic mac-copy-resources
@@ -1143,6 +1027,21 @@ uninstall-am: uninstall-dist_resources16DATA \
 @MACAPPBUNDLE_TRUE@	$(MAKE) -C lone mac-copy-resources
 @MACAPPBUNDLE_TRUE@	$(MAKE) -C opencrystal mac-copy-resources
 @MACAPPBUNDLE_TRUE@	$(MAKE) -C tango mac-copy-resources
+
+install-data-local:
+	for size in $(icon_sizes); do \
+	  $(MKDIR_P) "$(hicolor)/$$size/apps" || exit 1; \
+	  $(INSTALL_DATA) "$(srcdir)/$$size/filezilla.png" "$(hicolor)/$$size/apps/zing-gui.png" || exit 1; \
+	done
+	$(MKDIR_P) "$(hicolor)/scalable/apps" "$(DESTDIR)$(datadir)/pixmaps"
+	$(INSTALL_DATA) "$(srcdir)/filezilla.svg" "$(hicolor)/scalable/apps/zing-gui.svg"
+	$(INSTALL_DATA) "$(srcdir)/48x48/filezilla.png" "$(DESTDIR)$(datadir)/pixmaps/zing-gui.png"
+
+uninstall-local:
+	for size in $(icon_sizes); do \
+	  rm -f "$(hicolor)/$$size/apps/zing-gui.png" || exit 1; \
+	done
+	rm -f "$(hicolor)/scalable/apps/zing-gui.svg" "$(DESTDIR)$(datadir)/pixmaps/zing-gui.png"
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

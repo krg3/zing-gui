@@ -33,8 +33,8 @@ dist_resources_DATA = \
 
 if MACAPPBUNDLE
 mac-copy-resources: $(dist_resources_DATA)
-	mkdir -p $(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/cyril/16x16
+	mkdir -p $(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/cyril/16x16
 	for i in $(dist_resources_DATA); \
-		do cp -f $(srcdir)/$$i $(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/cyril/16x16; \
+		do cp -f $(srcdir)/$$i $(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/cyril/16x16; \
 	done
 endif

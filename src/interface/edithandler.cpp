@@ -107,7 +107,7 @@ void CEditHandler::RemoveTemporaryFiles(std::wstring const& temp)
 	}
 
 	wxString file;
-	if (!dir.GetFirst(&file, _T("fz3temp-*"), wxDIR_DIRS)) {
+	if (!dir.GetFirst(&file, _T("zing-gui-edit-*"), wxDIR_DIRS)) {
 		return;
 	}
 
@@ -124,7 +124,7 @@ void CEditHandler::RemoveTemporaryFiles(std::wstring const& temp)
 
 void CEditHandler::RemoveTemporaryFilesInSpecificDir(std::wstring const& temp)
 {
-	std::wstring const lockfile = temp + L"fz3temp-lockfile";
+	std::wstring const lockfile = temp + L"zing-gui-edit-lockfile";
 	if (wxFileName::FileExists(lockfile)) {
 #ifndef __WXMSW__
 		int fd = open(fz::to_string(lockfile).c_str(), O_RDWR | O_CLOEXEC, 0);
@@ -191,7 +191,7 @@ std::wstring CEditHandler::GetLocalDirectory()
 	// already has the correct permissions which get inherited.
 	int i = 1;
 	do {
-		wxString newDir = dir + wxString::Format(_T("fz3temp-%d"), ++i);
+		wxString newDir = dir + wxString::Format(_T("zing-gui-edit-%d"), ++i);
 		if (wxFileName::FileExists(newDir) || wxFileName::DirExists(newDir)) {
 			continue;
 		}
@@ -211,13 +211,13 @@ std::wstring CEditHandler::GetLocalDirectory()
 	RemoveTemporaryFiles(dir.ToStdWstring());
 
 #ifdef __WXMSW__
-	m_lockfile_handle = ::CreateFile((m_localDir + L"fz3temp-lockfile").c_str(), GENERIC_WRITE, 0, 0, CREATE_NEW, FILE_ATTRIBUTE_TEMPORARY, 0);
+	m_lockfile_handle = ::CreateFile((m_localDir + L"zing-gui-edit-lockfile").c_str(), GENERIC_WRITE, 0, 0, CREATE_NEW, FILE_ATTRIBUTE_TEMPORARY, 0);
 	if (m_lockfile_handle == INVALID_HANDLE_VALUE) {
 		wxRmdir(m_localDir);
 		m_localDir.clear();
 	}
 #else
-	auto file = fz::to_native(m_localDir) + "fz3temp-lockfile";
+	auto file = fz::to_native(m_localDir) + "zing-gui-edit-lockfile";
 	m_lockfile_descriptor = open(file.c_str(), O_CREAT | O_RDWR | O_CLOEXEC, 0600);
 	if (m_lockfile_descriptor >= 0) {
 		// Lock 1 byte region in the lockfile.
@@ -248,9 +248,9 @@ CEditHandler::~CEditHandler()
 		if (m_lockfile_handle != INVALID_HANDLE_VALUE) {
 			CloseHandle(m_lockfile_handle);
 		}
-		wxRemoveFile(m_localDir + _T("fz3temp-lockfile"));
+		wxRemoveFile(m_localDir + _T("zing-gui-edit-lockfile"));
 #else
-		wxRemoveFile(m_localDir + _T("fz3temp-lockfile"));
+		wxRemoveFile(m_localDir + _T("zing-gui-edit-lockfile"));
 		if (m_lockfile_descriptor >= 0) {
 			close(m_lockfile_descriptor);
 		}

@@ -236,12 +236,12 @@ CLocalPath COptions::GetCacheDirectory()
 			CoTaskMemFree(out);
 		}
 		if (!ret.empty()) {
-			ret.AddSegment(L"FileZilla");
+			ret.AddSegment(L"zing-gui");
 		}
 #else
-		std::wstring cfg = TryDirectory(GetEnv("XDG_CACHE_HOME"), L"filezilla/", false);
+		std::wstring cfg = TryDirectory(GetEnv("XDG_CACHE_HOME"), L"zing-gui/", false);
 		if (cfg.empty()) {
-			cfg = TryDirectory(wxGetHomeDir(), L".cache/filezilla/", false);
+			cfg = TryDirectory(wxGetHomeDir(), L".cache/zing-gui/", false);
 		}
 		ret.SetPath(cfg);
 #endif

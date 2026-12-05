@@ -1,19 +1,19 @@
 AUTOMAKE_OPTIONS = subdir-objects
 
-lib_LTLIBRARIES = libfzclient-commonui-private.la
+lib_LTLIBRARIES = libzing-gui-commonui-private.la
 
-libfzclient_commonui_private_la_CPPFLAGS = -I$(top_builddir)/config
-libfzclient_commonui_private_la_CPPFLAGS += $(LIBFILEZILLA_CFLAGS)
-libfzclient_commonui_private_la_CPPFLAGS += $(LIBFZSSH_CFLAGS)
-libfzclient_commonui_private_la_CPPFLAGS += -DBUILDING_FZ_COMMONUI
+libzing_gui_commonui_private_la_CPPFLAGS = -I$(top_builddir)/config
+libzing_gui_commonui_private_la_CPPFLAGS += $(LIBFILEZILLA_CFLAGS)
+libzing_gui_commonui_private_la_CPPFLAGS += $(LIBFZSSH_CFLAGS)
+libzing_gui_commonui_private_la_CPPFLAGS += -DBUILDING_FZ_COMMONUI
 
-libfzclient_commonui_private_la_CXXFLAGS = -fvisibility=hidden
-libfzclient_commonui_private_la_LDFLAGS = -no-undefined -release $(PACKAGE_VERSION_MAJOR).$(PACKAGE_VERSION_MINOR).$(PACKAGE_VERSION_MICRO)
-libfzclient_commonui_private_la_LDFLAGS += ../engine/libfzclient-private.la $(LIBFILEZILLA_LIBS) $(PUGIXML_LIBS) $(LIBFZSSH_LIBS)
+libzing_gui_commonui_private_la_CXXFLAGS = -fvisibility=hidden
+libzing_gui_commonui_private_la_LDFLAGS = -no-undefined -release $(PACKAGE_VERSION_MAJOR).$(PACKAGE_VERSION_MINOR).$(PACKAGE_VERSION_MICRO)
+libzing_gui_commonui_private_la_LDFLAGS += ../engine/libzing-gui-private.la $(LIBFILEZILLA_LIBS) $(PUGIXML_LIBS) $(LIBFZSSH_LIBS)
 
-libfzclient_commonui_private_la_DEPENDENCIES = ../engine/libfzclient-private.la
+libzing_gui_commonui_private_la_DEPENDENCIES = ../engine/libzing-gui-private.la
 
-libfzclient_commonui_private_la_SOURCES = \
+libzing_gui_commonui_private_la_SOURCES = \
 	auto_ascii_files.cpp \
 	buildinfo.cpp \
 	cert_store.cpp \
@@ -65,27 +65,27 @@ noinst_HEADERS = \
 	xmlfunctions.h
 
 if FZ_WINDOWS
-libfzclient_commonui_private_la_LDFLAGS += -Wl,-luuid
+libzing_gui_commonui_private_la_LDFLAGS += -Wl,-luuid
 endif
 
 if MACAPPBUNDLE
 
-noinst_LTLIBRARIES = libfzclient-commonui-private-mac.la
+noinst_LTLIBRARIES = libzing-gui-commonui-private-mac.la
 
-libfzclient_commonui_private_mac_la_CPPFLAGS = -I$(top_builddir)/config
-libfzclient_commonui_private_mac_la_CPPFLAGS += $(LIBFILEZILLA_CFLAGS)
-libfzclient_commonui_private_mac_la_CPPFLAGS += -DBUILDING_FZ_COMMONUI
+libzing_gui_commonui_private_mac_la_CPPFLAGS = -I$(top_builddir)/config
+libzing_gui_commonui_private_mac_la_CPPFLAGS += $(LIBFILEZILLA_CFLAGS)
+libzing_gui_commonui_private_mac_la_CPPFLAGS += -DBUILDING_FZ_COMMONUI
 
-libfzclient_commonui_private_mac_la_LIBTOOLFLAGS = --tag=CXX
+libzing_gui_commonui_private_mac_la_LIBTOOLFLAGS = --tag=CXX
 
-libfzclient_commonui_private_mac_la_OBJCXXFLAGS = -fvisibility=hidden
+libzing_gui_commonui_private_mac_la_OBJCXXFLAGS = -fvisibility=hidden
 
-libfzclient_commonui_private_mac_la_SOURCES = \
+libzing_gui_commonui_private_mac_la_SOURCES = \
 	fz_paths_osx.mm
 
-libfzclient_commonui_private_mac_la_LDFLAGS = -framework Cocoa
+libzing_gui_commonui_private_mac_la_LDFLAGS = -framework Cocoa
 
-libfzclient_commonui_private_la_LIBADD = libfzclient-commonui-private-mac.la
-libfzclient_commonui_private_la_DEPENDENCIES += libfzclient-commonui-private-mac.la
+libzing_gui_commonui_private_la_LIBADD = libzing-gui-commonui-private-mac.la
+libzing_gui_commonui_private_la_DEPENDENCIES += libzing-gui-commonui-private-mac.la
 
 endif

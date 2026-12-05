@@ -1,11 +1,8 @@
 #ifndef FILEZILLA_INTERFACE_DNDOBJECTS_HEADER
 #define FILEZILLA_INTERFACE_DNDOBJECTS_HEADER
 
-#ifdef __WXMSW__
-#define FZ3_USESHELLEXT 1
-#else
+// The upstream COM extension is registered to FileZilla.
 #define FZ3_USESHELLEXT 0
-#endif
 
 #include "drop_target_ex.h"
 #include "dropsource.h"

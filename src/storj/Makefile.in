@@ -92,7 +92,7 @@ PRE_UNINSTALL = :
 POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
-bin_PROGRAMS = fzstorj$(EXEEXT)
+bin_PROGRAMS = zing-gui-storj$(EXEEXT)
 subdir = src/storj
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/m4/ax_append_flag.m4 \
@@ -125,10 +125,11 @@ CONFIG_CLEAN_FILES =
 CONFIG_CLEAN_VPATH_FILES =
 am__installdirs = "$(DESTDIR)$(bindir)"
 PROGRAMS = $(bin_PROGRAMS)
-am_fzstorj_OBJECTS = fzstorj-fzstorj.$(OBJEXT)
-fzstorj_OBJECTS = $(am_fzstorj_OBJECTS)
+am_zing_gui_storj_OBJECTS = zing_gui_storj-fzstorj.$(OBJEXT)
+zing_gui_storj_OBJECTS = $(am_zing_gui_storj_OBJECTS)
 am__DEPENDENCIES_1 =
-fzstorj_DEPENDENCIES = $(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
+zing_gui_storj_DEPENDENCIES = $(am__DEPENDENCIES_1) \
+	$(am__DEPENDENCIES_1)
 AM_V_lt = $(am__v_lt_@AM_V@)
 am__v_lt_ = $(am__v_lt_@AM_DEFAULT_V@)
 am__v_lt_0 = --silent
@@ -148,7 +149,7 @@ am__v_at_1 =
 DEFAULT_INCLUDES = 
 depcomp = $(SHELL) $(top_srcdir)/config/depcomp
 am__maybe_remake_depfiles = depfiles
-am__depfiles_remade = ./$(DEPDIR)/fzstorj-fzstorj.Po
+am__depfiles_remade = ./$(DEPDIR)/zing_gui_storj-fzstorj.Po
 am__mv = mv -f
 CXXCOMPILE = $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) \
 	$(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS)
@@ -168,8 +169,8 @@ AM_V_CXXLD = $(am__v_CXXLD_@AM_V@)
 am__v_CXXLD_ = $(am__v_CXXLD_@AM_DEFAULT_V@)
 am__v_CXXLD_0 = @echo "  CXXLD   " $@;
 am__v_CXXLD_1 = 
-SOURCES = $(fzstorj_SOURCES)
-DIST_SOURCES = $(fzstorj_SOURCES)
+SOURCES = $(zing_gui_storj_SOURCES)
+DIST_SOURCES = $(zing_gui_storj_SOURCES)
 am__can_run_installinfo = \
   case $$AM_UPDATE_INFO_DIR in \
     n|no|NO) false;; \
@@ -270,12 +271,12 @@ LIPO = @LIPO@
 LN_S = @LN_S@
 LTLIBOBJS = @LTLIBOBJS@
 LT_SYS_LIBRARY_PATH = @LT_SYS_LIBRARY_PATH@
+MAINT = @MAINT@
 MAKEINFO = @MAKEINFO@
 MANIFEST_TOOL = @MANIFEST_TOOL@
 MKDIR_P = @MKDIR_P@
 NM = @NM@
 NMEDIT = @NMEDIT@
-NSIS_64BIT = @NSIS_64BIT@
 OBJCXX = @OBJCXX@
 OBJCXXDEPMODE = @OBJCXXDEPMODE@
 OBJCXXFLAGS = @OBJCXXFLAGS@
@@ -383,18 +384,18 @@ top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 xdgopen = @xdgopen@
 xgettext = @xgettext@
-fzstorj_SOURCES = \
+zing_gui_storj_SOURCES = \
 		fzstorj.cpp
 
-fzstorj_LDADD = $(LIBFILEZILLA_LIBS) $(LIBUPLINK_LIBS)
-fzstorj_CPPFLAGS = $(LIBFILEZILLA_CFLAGS) $(LIBUPLINK_CFLAGS)
+zing_gui_storj_LDADD = $(LIBFILEZILLA_LIBS) $(LIBUPLINK_LIBS)
+zing_gui_storj_CPPFLAGS = $(LIBFILEZILLA_CFLAGS) $(LIBUPLINK_CFLAGS)
 noinst_HEADERS = events.hpp
-@MACAPPBUNDLE_TRUE@noinst_DATA = $(top_builddir)/FileZilla.app/Contents/MacOS/fzstorj$(EXEEXT)
+@MACAPPBUNDLE_TRUE@noinst_DATA = $(top_builddir)/zing-gui.app/Contents/MacOS/zing-gui-storj$(EXEEXT)
 all: all-am
 
 .SUFFIXES:
 .SUFFIXES: .cpp .lo .o .obj
-$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
+$(srcdir)/Makefile.in: @MAINTAINER_MODE_TRUE@ $(srcdir)/Makefile.am  $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
 	    *$$dep*) \
@@ -418,9 +419,9 @@ Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
 $(top_builddir)/config.status: $(top_srcdir)/configure $(CONFIG_STATUS_DEPENDENCIES)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 
-$(top_srcdir)/configure:  $(am__configure_deps)
+$(top_srcdir)/configure: @MAINTAINER_MODE_TRUE@ $(am__configure_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
-$(ACLOCAL_M4):  $(am__aclocal_m4_deps)
+$(ACLOCAL_M4): @MAINTAINER_MODE_TRUE@ $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 $(am__aclocal_m4_deps):
 install-binPROGRAMS: $(bin_PROGRAMS)
@@ -468,9 +469,9 @@ clean-binPROGRAMS:
 	$(am__rm_f) $(bin_PROGRAMS)
 	test -z "$(EXEEXT)" || $(am__rm_f) $(bin_PROGRAMS:$(EXEEXT)=)
 
-fzstorj$(EXEEXT): $(fzstorj_OBJECTS) $(fzstorj_DEPENDENCIES) $(EXTRA_fzstorj_DEPENDENCIES) 
-	@rm -f fzstorj$(EXEEXT)
-	$(AM_V_CXXLD)$(CXXLINK) $(fzstorj_OBJECTS) $(fzstorj_LDADD) $(LIBS)
+zing-gui-storj$(EXEEXT): $(zing_gui_storj_OBJECTS) $(zing_gui_storj_DEPENDENCIES) $(EXTRA_zing_gui_storj_DEPENDENCIES)
+	@rm -f zing-gui-storj$(EXEEXT)
+	$(AM_V_CXXLD)$(CXXLINK) $(zing_gui_storj_OBJECTS) $(zing_gui_storj_LDADD) $(LIBS)
 
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)
@@ -478,7 +479,7 @@ mostlyclean-compile:
 distclean-compile:
 	-rm -f *.tab.c
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/fzstorj-fzstorj.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/zing_gui_storj-fzstorj.Po@am__quote@ # am--include-marker
 
 $(am__depfiles_remade):
 	@$(MKDIR_P) $(@D)
@@ -507,19 +508,19 @@ am--depfiles: $(am__depfiles_remade)
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(LTCXXCOMPILE) -c -o $@ $<
 
-fzstorj-fzstorj.o: fzstorj.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(fzstorj_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT fzstorj-fzstorj.o -MD -MP -MF $(DEPDIR)/fzstorj-fzstorj.Tpo -c -o fzstorj-fzstorj.o `test -f 'fzstorj.cpp' || echo '$(srcdir)/'`fzstorj.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/fzstorj-fzstorj.Tpo $(DEPDIR)/fzstorj-fzstorj.Po
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='fzstorj.cpp' object='fzstorj-fzstorj.o' libtool=no @AMDEPBACKSLASH@
+zing_gui_storj-fzstorj.o: fzstorj.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(zing_gui_storj_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT zing_gui_storj-fzstorj.o -MD -MP -MF $(DEPDIR)/zing_gui_storj-fzstorj.Tpo -c -o zing_gui_storj-fzstorj.o `test -f 'fzstorj.cpp' || echo '$(srcdir)/'`fzstorj.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/zing_gui_storj-fzstorj.Tpo $(DEPDIR)/zing_gui_storj-fzstorj.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='fzstorj.cpp' object='zing_gui_storj-fzstorj.o' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(fzstorj_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o fzstorj-fzstorj.o `test -f 'fzstorj.cpp' || echo '$(srcdir)/'`fzstorj.cpp
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(zing_gui_storj_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o zing_gui_storj-fzstorj.o `test -f 'fzstorj.cpp' || echo '$(srcdir)/'`fzstorj.cpp
 
-fzstorj-fzstorj.obj: fzstorj.cpp
-@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(fzstorj_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT fzstorj-fzstorj.obj -MD -MP -MF $(DEPDIR)/fzstorj-fzstorj.Tpo -c -o fzstorj-fzstorj.obj `if test -f 'fzstorj.cpp'; then $(CYGPATH_W) 'fzstorj.cpp'; else $(CYGPATH_W) '$(srcdir)/fzstorj.cpp'; fi`
-@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/fzstorj-fzstorj.Tpo $(DEPDIR)/fzstorj-fzstorj.Po
-@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='fzstorj.cpp' object='fzstorj-fzstorj.obj' libtool=no @AMDEPBACKSLASH@
+zing_gui_storj-fzstorj.obj: fzstorj.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(zing_gui_storj_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -MT zing_gui_storj-fzstorj.obj -MD -MP -MF $(DEPDIR)/zing_gui_storj-fzstorj.Tpo -c -o zing_gui_storj-fzstorj.obj `if test -f 'fzstorj.cpp'; then $(CYGPATH_W) 'fzstorj.cpp'; else $(CYGPATH_W) '$(srcdir)/fzstorj.cpp'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/zing_gui_storj-fzstorj.Tpo $(DEPDIR)/zing_gui_storj-fzstorj.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='fzstorj.cpp' object='zing_gui_storj-fzstorj.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(fzstorj_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o fzstorj-fzstorj.obj `if test -f 'fzstorj.cpp'; then $(CYGPATH_W) 'fzstorj.cpp'; else $(CYGPATH_W) '$(srcdir)/fzstorj.cpp'; fi`
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(zing_gui_storj_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS) -c -o zing_gui_storj-fzstorj.obj `if test -f 'fzstorj.cpp'; then $(CYGPATH_W) 'fzstorj.cpp'; else $(CYGPATH_W) '$(srcdir)/fzstorj.cpp'; fi`
 
 mostlyclean-libtool:
 	-rm -f *.lo
@@ -653,7 +654,7 @@ clean: clean-am
 clean-am: clean-binPROGRAMS clean-generic clean-libtool mostlyclean-am
 
 distclean: distclean-am
-	-rm -f ./$(DEPDIR)/fzstorj-fzstorj.Po
+	-rm -f ./$(DEPDIR)/zing_gui_storj-fzstorj.Po
 	-rm -f Makefile
 distclean-am: clean-am distclean-compile distclean-generic \
 	distclean-tags
@@ -699,7 +700,7 @@ install-ps-am:
 installcheck-am:
 
 maintainer-clean: maintainer-clean-am
-	-rm -f ./$(DEPDIR)/fzstorj-fzstorj.Po
+	-rm -f ./$(DEPDIR)/zing_gui_storj-fzstorj.Po
 	-rm -f Makefile
 maintainer-clean-am: distclean-am maintainer-clean-generic
 
@@ -737,9 +738,9 @@ uninstall-am: uninstall-binPROGRAMS
 .PRECIOUS: Makefile
 
 
-$(top_builddir)/FileZilla.app/Contents/MacOS/fzstorj$(EXEEXT): fzstorj
-	mkdir -p $(top_builddir)/FileZilla.app/Contents/MacOS
-	cp -f fzstorj $(top_builddir)/FileZilla.app/Contents/MacOS/fzstorj
+$(top_builddir)/zing-gui.app/Contents/MacOS/zing-gui-storj$(EXEEXT): zing-gui-storj
+	mkdir -p $(top_builddir)/zing-gui.app/Contents/MacOS
+	cp -f zing-gui-storj $(top_builddir)/zing-gui.app/Contents/MacOS/zing-gui-storj
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

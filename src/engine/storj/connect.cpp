@@ -55,7 +55,7 @@ int CStorjConnectOpData::Send()
 
 			auto executable = fz::to_native(options_.get_string(OPTION_FZSTORJ_EXECUTABLE));
 			if (executable.empty()) {
-				executable = fzT("fzstorj");
+				executable = fzT("zing-gui-storj");
 			}
 			log(logmsg::debug_verbose, L"Going to execute %s", executable);
 

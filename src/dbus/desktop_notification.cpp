@@ -106,9 +106,9 @@ void CDesktopNotificationImpl::EmitNotifications()
 		"org.freedesktop.Notifications",
 		"Notify");
 
-	call->AddString("FileZilla");
+	call->AddString("zing-gui");
 	call->AddUnsignedInt(0);
-	call->AddString("filezilla");
+	call->AddString("zing-gui");
 	call->AddString(notification.summary.mb_str(wxConvUTF8));
 	call->AddString(notification.body.mb_str(wxConvUTF8));
 	call->AddArrayOfString(0, 0);

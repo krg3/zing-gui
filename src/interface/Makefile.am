@@ -7,16 +7,16 @@ SUBDIRS = resources .
 
 AUTOMAKE_OPTIONS = subdir-objects
 
-bin_PROGRAMS = filezilla
+bin_PROGRAMS = zing-gui
 
-filezilla_DEPENDENCIES =
+zing_gui_DEPENDENCIES =
 
 if MACAPPBUNDLE
 noinst_LIBRARIES = libfzmac.a
 libfzmac_a_CPPFLAGS = $(LIBFILEZILLA_CFLAGS)
 libfzmac_a_OBJCXXFLAGS = -std=c++17
 libfzmac_a_CPPFLAGS += $(WX_CPPFLAGS)
-filezilla_DEPENDENCIES += libfzmac.a
+zing_gui_DEPENDENCIES += libfzmac.a
 
 libfzmac_a_SOURCES = \
 	dialogex_mac.mm \
@@ -26,7 +26,7 @@ libfzmac_a_SOURCES = \
 endif
 
 # the application source, library search path, and link libraries
-filezilla_SOURCES = \
+zing_gui_SOURCES = \
 		aboutdialog.cpp \
 		asksavepassworddialog.cpp \
 		asyncrequestqueue.cpp \
@@ -258,7 +258,7 @@ noinst_HEADERS = \
 		xrc_helper.h
 
 if ENABLE_FTP
-filezilla_SOURCES += \
+zing_gui_SOURCES += \
 		settings/optionspage_connection_active.cpp \
 		settings/optionspage_connection_ftp.cpp \
 		settings/optionspage_connection_passive.cpp \
@@ -274,7 +274,7 @@ noinst_HEADERS += \
 endif
 
 if ENABLE_SFTP
-filezilla_SOURCES += \
+zing_gui_SOURCES += \
 		settings/optionspage_connection_sftp.cpp \
 		sftp_crypt_info_dlg.cpp
 
@@ -284,7 +284,7 @@ noinst_HEADERS += \
 endif
 
 if ENABLE_STORJ
-filezilla_SOURCES += \
+zing_gui_SOURCES += \
 		storj_key_interface.cpp
 
 noinst_HEADERS += \
@@ -295,71 +295,71 @@ if USE_RESOURCEFILE
 RESOURCEFILE = resources/filezilla.o
 endif
 
-filezilla_DEPENDENCIES += ../commonui/libfzclient-commonui-private.la ../engine/libfzclient-private.la
+zing_gui_DEPENDENCIES += ../commonui/libzing-gui-commonui-private.la ../engine/libzing-gui-private.la
 
-filezilla_CPPFLAGS = -I$(top_builddir)/config
-filezilla_CPPFLAGS += $(LIBFILEZILLA_CFLAGS)
-filezilla_CPPFLAGS += $(LIBFZSSH_CFLAGS)
-filezilla_CPPFLAGS += $(WX_CPPFLAGS)
-filezilla_CXXFLAGS = $(WX_CXXFLAGS_ONLY)
-filezilla_CFLAGS = $(WX_CFLAGS_ONLY)
+zing_gui_CPPFLAGS = -I$(top_builddir)/config
+zing_gui_CPPFLAGS += $(LIBFILEZILLA_CFLAGS)
+zing_gui_CPPFLAGS += $(LIBFZSSH_CFLAGS)
+zing_gui_CPPFLAGS += $(WX_CPPFLAGS)
+zing_gui_CXXFLAGS = $(WX_CXXFLAGS_ONLY)
+zing_gui_CFLAGS = $(WX_CFLAGS_ONLY)
 
-filezilla_LDFLAGS = ../commonui/libfzclient-commonui-private.la ../engine/libfzclient-private.la $(LIBFZSSH_LIBS) $(LIBFILEZILLA_LIBS)
+zing_gui_LDFLAGS = ../commonui/libzing-gui-commonui-private.la ../engine/libzing-gui-private.la $(LIBFZSSH_LIBS) $(LIBFILEZILLA_LIBS)
 
-filezilla_LDFLAGS += $(PUGIXML_LIBS)
+zing_gui_LDFLAGS += $(PUGIXML_LIBS)
 
 if HAVE_DBUS
-filezilla_DEPENDENCIES += ../dbus/libfzdbus.a
-filezilla_LDFLAGS += ../dbus/libfzdbus.a $(LIBDBUS_LIBS)
+zing_gui_DEPENDENCIES += ../dbus/libfzdbus.a
+zing_gui_LDFLAGS += ../dbus/libfzdbus.a $(LIBDBUS_LIBS)
 endif
 
-filezilla_LDFLAGS += $(WX_LIBS)
-filezilla_LDFLAGS += $(RESOURCEFILE)
+zing_gui_LDFLAGS += $(WX_LIBS)
+zing_gui_LDFLAGS += $(RESOURCEFILE)
 
-filezilla_CPPFLAGS += $(LIBSQLITE3_CFLAGS)
-filezilla_LDFLAGS += $(LIBSQLITE3_LIBS)
+zing_gui_CPPFLAGS += $(LIBSQLITE3_CFLAGS)
+zing_gui_LDFLAGS += $(LIBSQLITE3_LIBS)
 
 if FZ_WINDOWS
-filezilla_LDFLAGS += -lnormaliz -lole32 -luuid -lnetapi32 -lmpr -lpowrprof -lws2_32 -lshlwapi
+zing_gui_LDFLAGS += -lnormaliz -lole32 -luuid -lnetapi32 -lmpr -lpowrprof -lws2_32 -lshlwapi
 endif
 
 # GTK+ libs, empty if not using wxGTK
-filezilla_CPPFLAGS += $(LIBGTK_CFLAGS)
-filezilla_LDFLAGS += $(LIBGTK_LIBS)
+zing_gui_CPPFLAGS += $(LIBGTK_CFLAGS)
+zing_gui_LDFLAGS += $(LIBGTK_LIBS)
 
 if FZ_WINDOWS
-filezilla_DEPENDENCIES += resources/filezilla.o
+zing_gui_DEPENDENCIES += resources/filezilla.o
 endif
 
 if HAVE_LIBPUGIXML
 else
-filezilla_DEPENDENCIES += $(PUGIXML_LIBS)
+zing_gui_DEPENDENCIES += $(PUGIXML_LIBS)
 endif
 
 if MACAPPBUNDLE
-noinst_DATA = $(top_builddir)/FileZilla.app/Contents/MacOS/filezilla$(EXEEXT)
-filezilla_LDFLAGS += libfzmac.a
+noinst_DATA = $(top_builddir)/zing-gui.app/Contents/MacOS/zing-gui$(EXEEXT)
+zing_gui_LDFLAGS += libfzmac.a
 
 if USE_MAC_SANDBOX
-filezilla_SOURCES += osx_sandbox_userdirs.cpp
+zing_gui_SOURCES += osx_sandbox_userdirs.cpp
 noinst_HEADERS += osx_sandbox_userdirs.h
 endif
 endif
 
-$(top_builddir)/FileZilla.app/Contents/MacOS/filezilla$(EXEEXT): filezilla
-	mkdir -p $(top_builddir)/FileZilla.app/Contents/MacOS
-	mkdir -p $(top_builddir)/FileZilla.app/Contents/SharedSupport/resources
-	mkdir -p $(top_builddir)/FileZilla.app/Contents/Resources
+$(top_builddir)/zing-gui.app/Contents/MacOS/zing-gui$(EXEEXT): zing-gui
+	mkdir -p $(top_builddir)/zing-gui.app/Contents/MacOS
+	mkdir -p $(top_builddir)/zing-gui.app/Contents/SharedSupport/resources
+	mkdir -p $(top_builddir)/zing-gui.app/Contents/Resources
 	$(MAKE) -C resources mac-copy-resources
-	if test -f ".libs/filezilla"; then \
-	  cp -f .libs/filezilla $(top_builddir)/FileZilla.app/Contents/MacOS/filezilla; \
+	if test -f ".libs/zing-gui"; then \
+	  cp -f .libs/zing-gui $(top_builddir)/zing-gui.app/Contents/MacOS/zing-gui; \
 	else \
-	  cp -f filezilla $(top_builddir)/FileZilla.app/Contents/MacOS/filezilla; \
+	  cp -f zing-gui $(top_builddir)/zing-gui.app/Contents/MacOS/zing-gui; \
 	fi
-	cp -f $(top_srcdir)/COPYING $(top_builddir)/FileZilla.app/Contents/SharedSupport/COPYING
-	mkdir -p $(top_builddir)/FileZilla.app/Contents/docs
-	cp -f $(top_srcdir)/docs/fzdefaults.xml.example $(top_builddir)/FileZilla.app/Contents/docs/fzdefaults.xml.example
-	cp -f $(top_srcdir)/docs/*.man $(top_builddir)/FileZilla.app/Contents/docs
+	cp -f $(top_srcdir)/COPYING $(top_builddir)/zing-gui.app/Contents/SharedSupport/COPYING
+	mkdir -p $(top_builddir)/zing-gui.app/Contents/docs
+	cp -f $(top_srcdir)/docs/fzdefaults.xml.example $(top_builddir)/zing-gui.app/Contents/docs/fzdefaults.xml.example
+	cp -f $(top_srcdir)/docs/*.man $(top_builddir)/zing-gui.app/Contents/docs
 
 CLEANFILES = filezilla.h.gch
 DISTCLEANFILES = ./$(DEPDIR)/filezilla.Po
@@ -370,7 +370,7 @@ BUILT_SOURCES = filezilla.h.gch
 -include ./$(DEPDIR)/filezilla.Po
 
 filezilla.h.gch: filezilla.h
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(filezilla_CPPFLAGS) $(CPPFLAGS) $(filezilla_CXXFLAGS) $(CXXFLAGS) -MT $@ -MD -MP -MF "$(DEPDIR)/filezilla.Tpo" -c -o "$@" $<; \
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(zing_gui_CPPFLAGS) $(CPPFLAGS) $(zing_gui_CXXFLAGS) $(CXXFLAGS) -MT $@ -MD -MP -MF "$(DEPDIR)/filezilla.Tpo" -c -o "$@" $<; \
 	then mv -f "$(DEPDIR)/filezilla.Tpo" "$(DEPDIR)/filezilla.Po"; else rm -f "$(DEPDIR)/filezilla.Tpo"; exit 1; fi
 
 endif

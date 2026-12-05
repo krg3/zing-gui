@@ -176,10 +176,10 @@ protected:
 		if (notification == STATECHANGE_CHANGEDCONTEXT) {
 			// Update window title
 			if (!pState || !pState->GetSite()) {
-				m_pMainFrame->SetTitle(_T("FileZilla"));
+				m_pMainFrame->SetTitle(_T("zing-gui"));
 			}
 			else {
-				m_pMainFrame->SetTitle(pState->GetTitle() + _T(" - FileZilla"));
+				m_pMainFrame->SetTitle(pState->GetTitle() + _T(" - zing-gui"));
 			}
 
 			return;
@@ -210,10 +210,10 @@ protected:
 			if (pState == CContextManager::Get()->GetCurrentContext()) {
 				Site const& site = pState->GetSite();
 				if (!site) {
-					m_pMainFrame->SetTitle(_T("FileZilla"));
+					m_pMainFrame->SetTitle(_T("zing-gui"));
 				}
 				else {
-					m_pMainFrame->SetTitle(pState->GetTitle() + _T(" - FileZilla"));
+					m_pMainFrame->SetTitle(pState->GetTitle() + _T(" - zing-gui"));
 				}
 			}
 
@@ -338,7 +338,7 @@ CMainFrame::CMainFrame(COptions& options)
 	initial_size.x = wxMin(1200, screen_size.GetWidth() - 10);
 	initial_size.y = wxMin(950, screen_size.GetHeight() - 50);
 
-	Create(NULL, -1, _T("FileZilla"), wxDefaultPosition, initial_size);
+	Create(NULL, -1, _T("zing-gui"), wxDefaultPosition, initial_size);
 	SetSizeHints(700, 500);
 
 #ifdef __WXMSW__
@@ -348,7 +348,7 @@ CMainFrame::CMainFrame(COptions& options)
 	wxWindow* pChild = new wxWindow();
 	pChild->Hide();
 	pChild->Create(this, wxID_ANY);
-	::SetWindowText((HWND)pChild->GetHandle(), _T("FileZilla process identificator 3919DB0A-082D-4560-8E2F-381A35969FB4"));
+	::SetWindowText((HWND)pChild->GetHandle(), _T("zing-gui close window 18DB135A-3E8C-48EE-94DB-A83766AF8B55"));
 #endif
 
 #ifdef __WXMSW__
@@ -1187,7 +1187,7 @@ void CMainFrame::OnCancel(wxCommandEvent&)
 		return;
 	}
 
-	if (wxMessageBoxEx(_("Really cancel current operation?"), _T("FileZilla"), wxYES_NO | wxICON_QUESTION) == wxYES) {
+	if (wxMessageBoxEx(_("Really cancel current operation?"), _T("zing-gui"), wxYES_NO | wxICON_QUESTION) == wxYES) {
 		pState->m_pCommandQueue->Cancel();
 		pState->GetRemoteRecursiveOperation()->StopRecursiveOperation();
 	}
@@ -1303,10 +1303,10 @@ void CMainFrame::OnClose(wxCloseEvent &event)
 
 			if (m_pQueueView && m_pQueueView->IsActive()) {
 				CConditionalDialog dlg(this, CConditionalDialog::confirmexit, CConditionalDialog::yesno, options_);
-				dlg.SetTitle(_("Close FileZilla"));
+				dlg.SetTitle(_("Close zing-gui"));
 
 				dlg.AddText(_("File transfers still in progress."));
-				dlg.AddText(_("Do you really want to close FileZilla?"));
+				dlg.AddText(_("Do you really want to close zing-gui?"));
 
 				if (!dlg.Run()) {
 					event.Veto();
@@ -1324,11 +1324,11 @@ void CMainFrame::OnClose(wxCloseEvent &event)
 					edit_handler_->GetFileCount(CEditHandler::none, CEditHandler::upload_and_remove_failed))
 				{
 					CConditionalDialog dlg(this, CConditionalDialog::confirmexit_edit, CConditionalDialog::yesno, options_);
-					dlg.SetTitle(_("Close FileZilla"));
+					dlg.SetTitle(_("Close zing-gui"));
 
 					dlg.AddText(_("Some files are still being edited or need to be uploaded."));
-					dlg.AddText(_("If you close FileZilla, your changes will be lost."));
-					dlg.AddText(_("Do you really want to close FileZilla?"));
+					dlg.AddText(_("If you close zing-gui, your changes will be lost."));
+					dlg.AddText(_("Do you really want to close zing-gui?"));
 
 					if (!dlg.Run()) {
 						event.Veto();

@@ -2,14 +2,14 @@
 <!-- Copyright 2014 Ryan Lerch <rlerch@redhat.com> -->
 <!-- Copyright 2016 Tim Kosse <tim.kosse@filezilla-project.org> -->
 <component type="desktop">
-  <id>org.filezilla-project.FileZilla</id>
-  <launchable type="desktop-id">filezilla.desktop</launchable>
+  <id>io.github.krg3.zing-gui</id>
+  <launchable type="desktop-id">zing-gui.desktop</launchable>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>GPL-2.0-or-later</project_license>
-  <name>FileZilla</name>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>zing-gui</name>
   <summary>Graphical FTP, FTPS and SFTP client</summary>
   <description>
-    <p>FileZilla is a graphical FTP, FTPS and SFTP client. It is platform independent and supports all major desktop operating systems.</p>
+    <p>zing-gui is a graphical FTP, FTPS and SFTP client. It is platform independent and supports all major desktop operating systems.</p>
     <ul>
       <li>Easy to use</li>
       <li>Supports FTP, FTP over SSL/TLS (FTPS) and SSH File Transfer Protocol (SFTP)</li>
@@ -37,9 +37,9 @@
     </screenshot>
   </screenshots>
   <provides>
-    <id>filezilla.desktop</id>
+    <id>zing-gui.desktop</id>
   </provides>
-  <url type="homepage">https://filezilla-project.org/</url>
-  <url type="bugtracker">https://trac.filezilla-project.org/</url>
+  <url type="homepage">https://github.com/krg3/zing-gui</url>
+  <url type="bugtracker">https://github.com/krg3/zing-gui/issues</url>
   <update_contact>tim.kosse@filezilla-project.org</update_contact>
 </component>

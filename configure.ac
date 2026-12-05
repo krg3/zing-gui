@@ -1,4 +1,4 @@
-AC_INIT([FileZilla],[3.71.0],[tim.kosse@filezilla-project.org],[],[https://filezilla-project.org/])
+AC_INIT([zing-gui],[3.71.0],[https://github.com/krg3/zing-gui/issues],[zing-gui],[https://github.com/krg3/zing-gui])
 
 ENGINE_VERSION="$PACKAGE_VERSION"
 
@@ -13,6 +13,7 @@ AC_CONFIG_HEADERS([config/config.h])
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_AUX_DIR(config)
 AM_INIT_AUTOMAKE([dist-xz no-dist-gzip nostdinc])
+AM_MAINTAINER_MODE
 
 AC_CANONICAL_HOST
 
@@ -154,21 +155,11 @@ if false; then
 fi
 
 OLD_DIR="`pwd`"
-mkdir -p "$OLD_DIR/src/fzshellext/32"
 mkdir -p "$OLD_DIR/src/fzshellext/64"
 
-AC_ARG_ENABLE(shellext, [], \
-        [shellext="$enableval"], [shellext="yes"])
-
-if test "$localesonly" != "yes" && test "$windows" = "1" && test "$shellext" = "yes"; then
-  cd "$OLD_DIR/src/fzshellext/32" || exit 1
-  "$ac_abs_confdir/src/fzshellext/configure" --prefix="$prefix" --exec-prefix="$exec_prefix" --host=i686-w64-mingw32 || exit 1
-  cd "$OLD_DIR/src/fzshellext/64" || exit 1
-  "$ac_abs_confdir/src/fzshellext/configure" --prefix="$prefix" --exec-prefix="$exec_prefix" --host=x86_64-w64-mingw32 || exit 1
-else
-  cd "$OLD_DIR/src/fzshellext/64" || exit 1
-  "$ac_abs_confdir/src/fzshellext/configure" --disable-shellext || exit 1
-fi
+# The upstream extension and installer use FileZilla's Windows identities.
+cd "$OLD_DIR/src/fzshellext/64" || exit 1
+"$ac_abs_confdir/src/fzshellext/configure" --disable-shellext || exit 1
 cd "$OLD_DIR"
 
 
@@ -423,23 +414,7 @@ if test "$buildmain" = "yes"; then
   # Installer creation under Windows
   # --------------------------------
 
-  # Create installer under Windows
-  if test "$windows" = "1"; then
-    makensisscript="yes"
-    if echo $host_cpu | grep "x86_64" > /dev/null 2>&1; then
-      NSIS_64BIT=1
-    else
-      NSIS_64BIT=0
-    fi
-    AC_SUBST(NSIS_64BIT)
-  else
-    makensisscript="no"
-  fi
-
-  if test "$windows" = "1"; then
-    AC_CONFIG_FILES(data/install.nsi)
-    AC_CONFIG_FILES(data/makezip.sh)
-  fi
+  makensisscript="no"
 
   # Libidn checks
   # -------------
@@ -517,8 +492,8 @@ if test "$buildmain" = "yes"; then
   # Updatecheck related flags
   # -------------------------
 
-  AC_ARG_ENABLE(manualupdatecheck, AS_HELP_STRING([--disable-manualupdatecheck],[Disallow the user to manually check for new versions. Implies --disable-autoupdatecheck]),
-    [manualupdatecheck="$enableval"], [manualupdatecheck="yes"])
+  AC_ARG_ENABLE(manualupdatecheck, AS_HELP_STRING([--enable-manualupdatecheck],[Enable manual checks against the upstream FileZilla update service. Default: no]),
+    [manualupdatecheck="$enableval"], [manualupdatecheck="no"])
 
   if test "$manualupdatecheck" = "no"; then
     manualupdatecheck="0"
@@ -527,8 +502,8 @@ if test "$buildmain" = "yes"; then
   fi
   AC_DEFINE_UNQUOTED(FZ_MANUALUPDATECHECK, $manualupdatecheck, [Set to 1 to enable user initiated update checks])
 
-  AC_ARG_ENABLE(autoupdatecheck, AS_HELP_STRING([--disable-autoupdatecheck],[Disables the ability of FileZilla to check for new versions automatically.]),
-    [autoupdatecheck="$enableval"], [autoupdatecheck="yes"])
+  AC_ARG_ENABLE(autoupdatecheck, AS_HELP_STRING([--enable-autoupdatecheck],[Enable automatic checks against the upstream FileZilla update service. Default: no]),
+    [autoupdatecheck="$enableval"], [autoupdatecheck="no"])
 
   if test "$manualupdatecheck" = "1" -a "$autoupdatecheck" != "no"; then
     autoupdatecheck="1"

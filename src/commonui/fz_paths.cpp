@@ -119,7 +119,7 @@ CLocalPath GetUnadjustedSettingsDir()
 	// TODO: As fallback, could look at HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders
 	ret.SetPath(GetKnownFolder(FOLDERID_RoamingAppData));
 	if (!ret.empty()) {
-		ret.AddSegment(L"FileZilla");
+		ret.AddSegment(L"zing-gui");
 	}
 
 	if (ret.empty()) {
@@ -128,21 +128,21 @@ CLocalPath GetUnadjustedSettingsDir()
 		ret.SetPath(dir);
 	}
 #else
-	std::wstring cfg = TryDirectory(GetEnv("XDG_CONFIG_HOME"), L"filezilla/", true);
+	std::wstring cfg = TryDirectory(GetEnv("XDG_CONFIG_HOME"), L"zing-gui/", true);
 	if (cfg.empty()) {
-		cfg = TryDirectory(GetEnv("HOME"), L".config/filezilla/", true);
+		cfg = TryDirectory(GetEnv("HOME"), L".config/zing-gui/", true);
 	}
 	if (cfg.empty()) {
-		cfg = TryDirectory(GetEnv("HOME"), L".filezilla/", true);
+		cfg = TryDirectory(GetEnv("HOME"), L".zing-gui/", true);
 	}
 	if (cfg.empty()) {
-		cfg = TryDirectory(GetEnv("XDG_CONFIG_HOME"), L"filezilla/", false);
+		cfg = TryDirectory(GetEnv("XDG_CONFIG_HOME"), L"zing-gui/", false);
 	}
 	if (cfg.empty()) {
-		cfg = TryDirectory(GetEnv("HOME"), L".config/filezilla/", false);
+		cfg = TryDirectory(GetEnv("HOME"), L".config/zing-gui/", false);
 	}
 	if (cfg.empty()) {
-		cfg = TryDirectory(GetEnv("HOME"), L".filezilla/", false);
+		cfg = TryDirectory(GetEnv("HOME"), L".zing-gui/", false);
 	}
 	ret.SetPath(cfg);
 #endif
@@ -301,7 +301,7 @@ CLocalPath GetFZDataDir(std::vector<std::wstring> const& fileToFind, std::wstrin
 
 	// First try the user specified data dir.
 	if (searchSelfDir) {
-		if (testPath(GetEnv("FZ_DATADIR"))) {
+		if (testPath(GetEnv("ZING_GUI_DATADIR"))) {
 			return ret;
 		}
 	}
@@ -358,8 +358,8 @@ CLocalPath GetDefaultsDir()
 #ifdef FZ_UNIX
 		path = GetUnadjustedSettingsDir();
 		if (path.empty() || !FileExists(path.GetPath() + L"fzdefaults.xml")) {
-			if (FileExists(L"/etc/filezilla/fzdefaults.xml")) {
-				path.SetPath(L"/etc/filezilla");
+			if (FileExists(L"/etc/zing-gui/fzdefaults.xml")) {
+				path.SetPath(L"/etc/zing-gui");
 			}
 			else {
 				path.clear();
@@ -368,7 +368,7 @@ CLocalPath GetDefaultsDir()
 
 #endif
 		if (path.empty()) {
-			path = GetFZDataDir({ L"fzdefaults.xml" }, L"share/filezilla");
+			path = GetFZDataDir({ L"fzdefaults.xml" }, L"share/zing-gui");
 		}
 		return path;
 	}();

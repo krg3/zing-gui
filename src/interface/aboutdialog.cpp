@@ -23,7 +23,7 @@ CAboutDialog::CAboutDialog(COptionsBase& options)
 
 bool CAboutDialog::Create(wxWindow* parent)
 {
-	wxDialogEx::Create(parent, nullID, _("About FileZilla"));
+	wxDialogEx::Create(parent, nullID, _("About zing-gui"));
 
 	auto & lay = layout();
 	auto main = lay.createMain(this, 1);
@@ -36,7 +36,7 @@ bool CAboutDialog::Create(wxWindow* parent)
 	auto topRight = lay.createFlex(1);
 	top->Add(topRight);
 
-	std::wstring version = L"FileZilla " + GetFileZillaVersion();
+	std::wstring version = L"zing-gui " + GetFileZillaVersion();
 	if (CBuildInfo::GetBuildType() == L"nightly") {
 		version += L"-nightly";
 	}
@@ -171,7 +171,7 @@ bool CAboutDialog::Create(wxWindow* parent)
 
 void CAboutDialog::OnCopy()
 {
-	wxString text = _T("FileZilla Client\n");
+	wxString text = _T("zing-gui\n");
 	text += _T("----------------\n\n");
 
 	text += _T("Version:          ") + GetFileZillaVersion();

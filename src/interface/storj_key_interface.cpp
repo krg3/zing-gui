@@ -55,7 +55,7 @@ bool CStorjKeyInterface::LoadProcess(bool silent)
 		return false;
 	}
 
-	executable = executable.substr(0, pos + 1) + L"fzstorj";
+	executable = executable.substr(0, pos + 1) + L"zing-gui-storj";
 #ifdef FZ_WINDOWS
 	executable += L".exe";
 #endif

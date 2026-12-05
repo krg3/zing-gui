@@ -900,20 +900,20 @@ CWrapEngine::CWrapEngine()
 
 static std::wstring GetLocaleFile(std::wstring const& localesDir, std::wstring name)
 {
-	if (wxFileName::FileExists(localesDir + name + L"/filezilla.mo")) {
+	if (wxFileName::FileExists(localesDir + name + L"/zing-gui.mo")) {
 		return name;
 	}
-	if (wxFileName::FileExists(localesDir + name + L"/LC_MESSAGES/filezilla.mo")) {
+	if (wxFileName::FileExists(localesDir + name + L"/LC_MESSAGES/zing-gui.mo")) {
 		return name + L"/LC_MESSAGES";
 	}
 
 	size_t pos = name.find('@');
 	if (pos != std::wstring::npos && pos > 0) {
 		name = name.substr(0, pos);
-		if (wxFileName::FileExists(localesDir + name + L"/filezilla.mo")) {
+		if (wxFileName::FileExists(localesDir + name + L"/zing-gui.mo")) {
 			return name;
 		}
-		if (wxFileName::FileExists(localesDir + name + L"/LC_MESSAGES/filezilla.mo")) {
+		if (wxFileName::FileExists(localesDir + name + L"/LC_MESSAGES/zing-gui.mo")) {
 			return name + L"/LC_MESSAGES";
 		}
 	}
@@ -921,10 +921,10 @@ static std::wstring GetLocaleFile(std::wstring const& localesDir, std::wstring n
 	pos = name.find('_');
 	if (pos != std::wstring::npos && pos > 0) {
 		name = name.substr(0, pos);
-		if (wxFileName::FileExists(localesDir + name + L"/filezilla.mo")) {
+		if (wxFileName::FileExists(localesDir + name + L"/zing-gui.mo")) {
 			return name;
 		}
-		if (wxFileName::FileExists(localesDir + name + L"/LC_MESSAGES/filezilla.mo")) {
+		if (wxFileName::FileExists(localesDir + name + L"/LC_MESSAGES/zing-gui.mo")) {
 			return name + L"/LC_MESSAGES";
 		}
 	}
@@ -1078,7 +1078,7 @@ bool CWrapEngine::LoadCache()
 		CLocalPath const localesDir = wxGetApp().GetLocalesDir();
 		std::wstring name = GetLocaleFile(localesDir.GetPath(), language);
 		if (!name.empty()) {
-			fz::datetime const date = fz::local_filesys::get_modification_time(fz::to_native(localesDir.GetPath() + name + L"/filezilla.mo"));
+			fz::datetime const date = fz::local_filesys::get_modification_time(fz::to_native(localesDir.GetPath() + name + L"/zing-gui.mo"));
 			std::wstring const ticks = std::to_wstring(date.get_time_t());
 
 			std::wstring languageNodeDate = GetTextAttribute(languageElement, "date");

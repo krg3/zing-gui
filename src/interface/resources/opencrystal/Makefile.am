@@ -110,28 +110,28 @@ dist_resources48_DATA = 48x48/ascii.png \
 
 if MACAPPBUNDLE
 mac-copy-resources: $(dist_resources_DATA)
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/opencrystal/16x16";
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/opencrystal/16x16";
 	for i in $(dist_resources16_DATA); do \
-	  cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/opencrystal/16x16"; \
+	  cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/opencrystal/16x16"; \
 	done
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/opencrystal/20x20";
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/opencrystal/20x20";
 	for i in $(dist_resources20_DATA); do \
-	  cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/opencrystal/20x20"; \
+	  cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/opencrystal/20x20"; \
 	done
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/opencrystal/24x24";
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/opencrystal/24x24";
 	for i in $(dist_resources24_DATA); do \
-	  cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/opencrystal/24x24"; \
+	  cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/opencrystal/24x24"; \
 	done
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/opencrystal/32x32";
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/opencrystal/32x32";
 	for i in $(dist_resources32_DATA); do \
-	  cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/opencrystal/32x32"; \
+	  cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/opencrystal/32x32"; \
 	done
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/opencrystal/48x48";
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/opencrystal/48x48";
 	for i in $(dist_resources48_DATA); do \
-	  cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/opencrystal/48x48"; \
+	  cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/opencrystal/48x48"; \
 	done
 	for i in $(dist_resources_DATA); do \
-	  cp -f "$(srcdir)/$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/resources/opencrystal"; \
+	  cp -f "$(srcdir)/$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/resources/opencrystal"; \
 	done
 endif
 

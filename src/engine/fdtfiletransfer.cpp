@@ -474,9 +474,16 @@ bool CFdtFileTransferOp::Configure()
 		return false;
 	}
 
-	auto const jar = std::filesystem::path(fz::to_native(GetEnv("FZ_FDT_JAR")));
-	if (!jar.is_absolute() || !FileExists(fz::to_wstring(jar.native()))) {
-		log(logmsg::error, _("Set FZ_FDT_JAR to the absolute path of the FDT release JAR."));
+	auto const jarOverride = GetEnv("FZ_FDT_JAR");
+	auto const jarPath = jarOverride.empty() ? options_.get_string(OPTION_FDT_JAR) : jarOverride;
+	auto const jar = std::filesystem::path(fz::to_native(jarPath));
+	if (!jar.is_absolute() || !FileExists(jarPath)) {
+		if (jarOverride.empty()) {
+			log(logmsg::error, _("The bundled FDT JAR is missing. Install zing-gui with its resources or set FZ_FDT_JAR to the absolute path of the release JAR."));
+		}
+		else {
+			log(logmsg::error, _("FZ_FDT_JAR must point to an existing FDT release JAR using an absolute path."));
+		}
 		return false;
 	}
 	jar_ = jar.native();

@@ -10,6 +10,8 @@ dist_noinst_DATA = install.nsi.in \
 		UAC_unicode.dll.txt \
 		uninstall.ico
 
+EXTRA_DIST = make-windows-installer.py zing-gui.nsi
+
 if MAKENSISSCRIPT
 
 noinst_DATA = $(MAYBE_LANGFILES) libtoolexecutablesubdir.nsh
@@ -73,10 +75,10 @@ CLEANFILES = installlangfiles.nsh uninstalllangfiles.nsh libtoolexecutablesubdir
 endif
 
 desktopentrydir = $(datadir)/applications
-dist_desktopentry_DATA = filezilla.desktop
+dist_desktopentry_DATA = zing-gui.desktop
 
 appdatadir = $(datadir)/appdata
-dist_appdata_DATA = filezilla.appdata.xml
+dist_appdata_DATA = zing-gui.appdata.xml
 
 clean-local:
 	rm -rf dlls_gui

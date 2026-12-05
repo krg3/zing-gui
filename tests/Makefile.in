@@ -493,12 +493,12 @@ LIPO = @LIPO@
 LN_S = @LN_S@
 LTLIBOBJS = @LTLIBOBJS@
 LT_SYS_LIBRARY_PATH = @LT_SYS_LIBRARY_PATH@
+MAINT = @MAINT@
 MAKEINFO = @MAKEINFO@
 MANIFEST_TOOL = @MANIFEST_TOOL@
 MKDIR_P = @MKDIR_P@
 NM = @NM@
 NMEDIT = @NMEDIT@
-NSIS_64BIT = @NSIS_64BIT@
 OBJCXX = @OBJCXX@
 OBJCXXDEPMODE = @OBJCXXDEPMODE@
 OBJCXXFLAGS = @OBJCXXFLAGS@
@@ -616,11 +616,11 @@ test_SOURCES = \
 test_CPPFLAGS = -I$(top_builddir)/config $(LIBFILEZILLA_CFLAGS) \
 	$(LIBFZSSH_CFLAGS)
 test_CXXFLAGS = $(CPPUNIT_CFLAGS)
-test_LDFLAGS = ../src/engine/libfzclient-private.la \
+test_LDFLAGS = ../src/engine/libzing-gui-private.la \
 	$(LIBFILEZILLA_LIBS) $(LIBFZSSH_LIBS) $(PUGIXML_LIBS) \
 	$(LIBGNUTLS_LIBS) $(IDN_LIB) $(LIBSQLITE3_LIBS) \
 	$(CPPUNIT_LIBS)
-test_DEPENDENCIES = ../src/engine/libfzclient-private.la
+test_DEPENDENCIES = ../src/engine/libzing-gui-private.la
 @ENABLE_GUI_TRUE@gui_test_SOURCES = \
 @ENABLE_GUI_TRUE@	cmpnatural.cpp \
 @ENABLE_GUI_TRUE@	gui_test.cpp
@@ -630,17 +630,17 @@ test_DEPENDENCIES = ../src/engine/libfzclient-private.la
 @ENABLE_GUI_TRUE@	$(WX_CPPFLAGS)
 @ENABLE_GUI_TRUE@gui_test_CXXFLAGS = $(WX_CXXFLAGS_ONLY) $(CPPUNIT_CFLAGS)
 @ENABLE_GUI_TRUE@gui_test_LDFLAGS =  \
-@ENABLE_GUI_TRUE@	../src/engine/libfzclient-private.la \
+@ENABLE_GUI_TRUE@	../src/engine/libzing-gui-private.la \
 @ENABLE_GUI_TRUE@	$(LIBFILEZILLA_LIBS) $(LIBFZSSH_LIBS) \
 @ENABLE_GUI_TRUE@	$(LIBGNUTLS_LIBS) $(WX_LIBS) $(IDN_LIB) \
 @ENABLE_GUI_TRUE@	$(LIBSQLITE3_LIBS) $(CPPUNIT_LIBS) \
 @ENABLE_GUI_TRUE@	$(PUGIXML_LIBS)
-@ENABLE_GUI_TRUE@gui_test_DEPENDENCIES = ../src/engine/libfzclient-private.la
+@ENABLE_GUI_TRUE@gui_test_DEPENDENCIES = ../src/engine/libzing-gui-private.la
 all: all-am
 
 .SUFFIXES:
 .SUFFIXES: .cpp .lo .log .o .obj .test .test$(EXEEXT) .trs
-$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
+$(srcdir)/Makefile.in: @MAINTAINER_MODE_TRUE@ $(srcdir)/Makefile.am  $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
 	    *$$dep*) \
@@ -664,9 +664,9 @@ Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
 $(top_builddir)/config.status: $(top_srcdir)/configure $(CONFIG_STATUS_DEPENDENCIES)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 
-$(top_srcdir)/configure:  $(am__configure_deps)
+$(top_srcdir)/configure: @MAINTAINER_MODE_TRUE@ $(am__configure_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
-$(ACLOCAL_M4):  $(am__aclocal_m4_deps)
+$(ACLOCAL_M4): @MAINTAINER_MODE_TRUE@ $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 $(am__aclocal_m4_deps):
 

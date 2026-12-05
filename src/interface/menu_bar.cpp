@@ -43,7 +43,7 @@ CMenuBar::CMenuBar(CMainFrame& mainFrame, COptions& options)
 	file->Append(XRCID("ID_MENU_FILE_EDITED"), _("S&how files currently being edited..."))->SetAccel(&accel);
 	file->AppendSeparator();
 	accel.FromString(L"CTRL+Q");
-	file->Append(XRCID("wxID_EXIT"), _("E&xit"), _("Close FileZilla"))->SetAccel(&accel);
+	file->Append(XRCID("wxID_EXIT"), _("E&xit"), _("Close zing-gui"))->SetAccel(&accel);
 
 
 	wxMenu* edit = new wxMenu;
@@ -51,7 +51,7 @@ CMenuBar::CMenuBar(CMainFrame& mainFrame, COptions& options)
 	edit->Append(XRCID("ID_MENU_EDIT_NETCONFWIZARD"), _("&Network configuration wizard..."));
 	edit->Append(XRCID("ID_MENU_EDIT_CLEARPRIVATEDATA"), _("&Clear private data..."));
 	edit->AppendSeparator();
-	edit->Append(XRCID("wxID_PREFERENCES"), _("&Settings..."), _("Open the settings dialog of FileZilla"));
+	edit->Append(XRCID("wxID_PREFERENCES"), _("&Settings..."), _("Open the settings dialog"));
 #ifdef FZ_MAC
 	edit->Append(XRCID("ID_MENU_EDIT_SANDBOX_DIRECTORIES"), _("&Directory access permissions..."), _("Open the directory access permissions dialog to configure the local directories FileZilla has access to."));
 #endif

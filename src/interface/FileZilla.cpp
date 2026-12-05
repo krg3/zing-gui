@@ -142,7 +142,8 @@ bool CFileZillaApp::OnInit()
 {
 	AddStartupProfileRecord("CFileZillaApp::OnInit()"sv);
 
-	SetAppDisplayName("FileZilla");
+	SetAppName("zing-gui");
+	SetAppDisplayName("zing-gui");
 
 	// Turn off idle events, we don't need them
 	wxIdleEvent::SetMode(wxIDLE_PROCESS_SPECIFIED);
@@ -152,7 +153,7 @@ bool CFileZillaApp::OnInit()
 	fz::set_translators(translator, translator_pf);
 
 #ifdef __WXMSW__
-	SetCurrentProcessExplicitAppUserModelID(L"FileZilla.Client.AppID");
+	SetCurrentProcessExplicitAppUserModelID(L"ZingGui.Client.AppID");
 #endif
 
 	//wxSystemOptions is slow, if a value is not set, it keeps querying the environment
@@ -287,18 +288,21 @@ int CFileZillaApp::OnExit()
 bool CFileZillaApp::LoadResourceFiles()
 {
 	AddStartupProfileRecord("CFileZillaApp::LoadResourceFiles"sv);
-	m_resourceDir = GetFZDataDir({L"resources/defaultfilters.xml"}, L"share/filezilla");
+	m_resourceDir = GetFZDataDir({L"resources/defaultfilters.xml"}, L"share/zing-gui");
 
 	wxImage::AddHandler(new wxPNGHandler());
 
 	if (m_resourceDir.empty()) {
-		wxString msg = _("Could not find the resource files for FileZilla, closing FileZilla.\nYou can specify the data directory of FileZilla by setting the FZ_DATADIR environment variable.");
-		wxMessageBoxEx(msg, _("FileZilla Error"), wxOK | wxICON_ERROR);
+		wxString msg = _("Could not find the resource files for zing-gui.\nSet ZING_GUI_DATADIR to the directory containing its resources.");
+		wxMessageBoxEx(msg, _("zing-gui Error"), wxOK | wxICON_ERROR);
 		return false;
 	}
 	else {
 		m_resourceDir.AddSegment(_T("resources"));
 	}
+	auto fdtDir = m_resourceDir;
+	fdtDir.AddSegment(L"fdt");
+	options_->set(OPTION_FDT_JAR, fdtDir.GetPath() + L"fdt.jar");
 
 	// Useful for XRC files with embedded image data.
 	wxFileSystem::AddHandler(new wxFileSystemBlobHandler);
@@ -309,13 +313,13 @@ bool CFileZillaApp::LoadResourceFiles()
 bool CFileZillaApp::LoadLocales()
 {
 	AddStartupProfileRecord("CFileZillaApp::LoadLocales"sv);
-	m_localesDir = GetFZDataDir({L"locales/de/filezilla.mo"}, std::wstring());
+	m_localesDir = GetFZDataDir({L"locales/de/zing-gui.mo"}, std::wstring());
 	if (!m_localesDir.empty()) {
 		m_localesDir.AddSegment(_T("locales"));
 	}
 #ifndef __WXMAC__
 	else {
-		m_localesDir = GetFZDataDir({L"de/filezilla.mo", L"de/LC_MESSAGES/filezilla.mo"}, L"share/locale", false);
+		m_localesDir = GetFZDataDir({L"de/zing-gui.mo", L"de/LC_MESSAGES/zing-gui.mo"}, L"share/locale", false);
 	}
 #endif
 	if (!m_localesDir.empty()) {
@@ -338,7 +342,7 @@ bool CFileZillaApp::SetLocale(int language)
 	}
 
 	// Load catalog. Only fail if a non-default language has been selected
-	if (!pLocale->AddCatalog(_T("filezilla")) && language != wxLANGUAGE_DEFAULT && pLocale->GetCanonicalName().substr(0, 2) != L"en") {
+	if (!pLocale->AddCatalog(_T("zing-gui")) && language != wxLANGUAGE_DEFAULT && pLocale->GetCanonicalName().substr(0, 2) != L"en") {
 		return false;
 	}
 	pLocale->AddCatalog(_T("libfilezilla"));
@@ -355,7 +359,7 @@ bool CFileZillaApp::SetLocale(int language)
 		if (!pLocale->IsOk()) {
 			return false;
 		}
-		else if (!pLocale->AddCatalog(_T("filezilla")) && language != wxLANGUAGE_DEFAULT && pLocale->GetCanonicalName().substr(0, 2) != L"en") {
+		else if (!pLocale->AddCatalog(_T("zing-gui")) && language != wxLANGUAGE_DEFAULT && pLocale->GetCanonicalName().substr(0, 2) != L"en") {
 			return false;
 		}
 		pLocale->AddCatalog(_T("libfilezilla"));
@@ -410,7 +414,7 @@ CWrapEngine* CFileZillaApp::GetWrapEngine()
 void CFileZillaApp::CheckExistsFzstorj()
 {
 	AddStartupProfileRecord("FileZillaApp::CheckExistsFzstorj"sv);
-	CheckExistsTool(L"fzstorj", L"../storj/", "FZ_FZSTORJ", OPTION_FZSTORJ_EXECUTABLE, fztranslate("Storj support"));
+	CheckExistsTool(L"zing-gui-storj", L"../storj/", "ZING_GUI_STORJ", OPTION_FZSTORJ_EXECUTABLE, fztranslate("Storj support"));
 }
 
 void CFileZillaApp::CheckExistsTool(std::wstring const& tool, std::wstring const& buildRelPath, char const* env, engineOptions setting, std::wstring const& description)
@@ -432,7 +436,7 @@ void CFileZillaApp::CheckExistsTool(std::wstring const& tool, std::wstring const
 #ifdef __WXMSW__
 extern "C" BOOL CALLBACK EnumWindowCallback(HWND hwnd, LPARAM)
 {
-	HWND child = FindWindowEx(hwnd, 0, 0, _T("FileZilla process identificator 3919DB0A-082D-4560-8E2F-381A35969FB4"));
+	HWND child = FindWindowEx(hwnd, 0, 0, _T("zing-gui close window 18DB135A-3E8C-48EE-94DB-A83766AF8B55"));
 	if (child) {
 		::PostMessage(hwnd, WM_ENDSESSION, (WPARAM)TRUE, (LPARAM)ENDSESSION_LOGOFF);
 	}
@@ -456,7 +460,7 @@ int CFileZillaApp::ProcessCommandLine()
 		}
 
 		if (m_pCommandLine->HasSwitch(CCommandLine::version)) {
-			wxString out = wxString::Format(_T("FileZilla %s"), GetFileZillaVersion());
+			wxString out = wxString::Format(_T("zing-gui %s"), GetFileZillaVersion());
 			if (!CBuildInfo::GetBuildType().empty()) {
 				out += _T(" ") + CBuildInfo::GetBuildType() + _T(" build");
 			}

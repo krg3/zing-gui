@@ -1,18 +1,18 @@
-.TH filezilla 1 "March 2026" "" "FileZilla Manual"
+.TH zing-gui 1 "March 2026" "" "zing-gui Manual"
 .SH NAME
-FileZilla \- FTP client
+zing-gui \- FTP client
 .SH SYNOPSIS
-.B filezilla
+.B zing-gui
 .br
-.B filezilla [\-l <logontype>] <FTP URL>
+.B zing-gui [\-l <logontype>] <FTP URL>
 .br
-.B filezilla \-h|\-s|\-v
+.B zing-gui \-h|\-s|\-v
 .br
-.B filezilla \-c <site>
+.B zing-gui \-c <site>
 .br
-.B filezilla \-a <path>
+.B zing-gui \-a <path>
 .SH DESCRIPTION
-FileZilla is a powerful client for plain FTP, FTP over SSL/TLS (FTPS) and the SSH File Transfer Protocol (SFTP).
+zing-gui is a powerful client for plain FTP, FTP over SSL/TLS (FTPS) and the SSH File Transfer Protocol (SFTP).
 .SH OPTIONS
 
 .TP
@@ -20,7 +20,7 @@ FileZilla is a powerful client for plain FTP, FTP over SSL/TLS (FTPS) and the SS
 Connect to the given site from the Site Manager.
 Site has to be given as complete path, with a slash as separation character. Any slash or backslash that is part of a segment has to be escaped with a backslash. Path has to be prefixed with 0 for user defined entries or 1 for default entries. Site path may not contain double quotation marks.
 .IP
-Example: filezilla \-c 0/foo/bar/sl\\/ash connects to the user site sl/ash in the site directory foo/bar
+Example: zing-gui \-c 0/foo/bar/sl\\/ash connects to the user site sl/ash in the site directory foo/bar
 .IP
 May not be used together with
 .B \-s
@@ -30,7 +30,7 @@ nor with URL parameter.
 .B \-a <path>, \-\-local <path>
 Sets the local site to the given path.
 .IP
-Example: filezilla \-a "/foo bar/"
+Example: zing-gui \-a "/foo bar/"
 
 .TP
 .B \-h, \-\-help
@@ -53,19 +53,19 @@ nor with URL parameter.
 
 .TP
 .B \-v, \-\-version
-Display version number of FileZilla.
+Display version number of zing-gui.
 
 
 .SH ENVIRONMENT
 
 The
-.B FZ_DATADIR
-environment variable can be used to specify the directory containing FileZilla's data files.
+.B ZING_GUI_DATADIR
+environment variable can be used to specify the directory containing zing-gui's data files.
 .SH SUPPORT
-Please visit https://filezilla\-project.org/ for further information. Report bugs only if you are using the latest version available from the FileZilla website.
+Report zing-gui issues at https://github.com/krg3/zing-gui/issues.
 .SH COPYRIGHT
 Copyright (C) 2004\-2026  Tim Kosse
 .P
-FileZilla is distributed under the terms of the GNU General Public License version 2 or later.
+zing-gui is distributed under the terms of the GNU General Public License version 3 or later.
 .SH "SEE ALSO"
 fzdefaults.xml(5)

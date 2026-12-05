@@ -7,12 +7,12 @@ install-data-local: install-filezilla-catalogs
 install-filezilla-catalogs: allmo
 	for i in @FILEZILLA_LINGUAS@ ; do \
 	  $(mkinstalldirs) $(DESTDIR)$(localedir)/$$i/LC_MESSAGES ; \
-	  $(INSTALL_DATA) $$i.mo $(DESTDIR)$(localedir)/$$i/LC_MESSAGES/filezilla.mo ; \
+	  $(INSTALL_DATA) $$i.mo $(DESTDIR)$(localedir)/$$i/LC_MESSAGES/zing-gui.mo ; \
 	done
 
 uninstall-local:
 	for i in @FILEZILLA_LINGUAS@ ; do \
-	  rm $(DESTDIR)$(localedir)/$$i/LC_MESSAGES/filezilla.mo ; \
+	  rm $(DESTDIR)$(localedir)/$$i/LC_MESSAGES/zing-gui.mo ; \
 	done
 
 
@@ -95,21 +95,21 @@ allmo: @FILEZILLA_LINGUAS_MO@
 # on the Mac copy the .mo files into the application bundle
 if MACAPPBUNDLE
 
-noinst_DATA = $(top_builddir)/FileZilla.app/Contents/SharedSupport/locales
+noinst_DATA = $(top_builddir)/zing-gui.app/Contents/SharedSupport/locales
 
-$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales: allmo
-	mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales"
+$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales: allmo
+	mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales"
 	for i in @FILEZILLA_LINGUAS@ ; do \
-	  mkdir -p "$(top_builddir)/FileZilla.app/Contents/Resources/$$i.lproj"; \
-	  mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales/$$i"; \
-	  cp -f "$$i.mo" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales/$$i/filezilla.mo"; \
+	  mkdir -p "$(top_builddir)/zing-gui.app/Contents/Resources/$$i.lproj"; \
+	  mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales/$$i"; \
+	  cp -f "$$i.mo" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales/$$i/zing-gui.mo"; \
 	done
-	mkdir -p $(top_builddir)/FileZilla.app/Contents/Resources/en.lproj
+	mkdir -p $(top_builddir)/zing-gui.app/Contents/Resources/en.lproj
 	lfz_prefix=`$(PKG_CONFIG) --variable=prefix libfilezilla`; \
 	for i in "$${lfz_prefix}"/share/locale/*/LC_MESSAGES/libfilezilla.mo; do \
 	  locale=`echo $$i | sed 's/.*\/\([^\/\]*\)\/LC_MESSAGES\/libfilezilla.mo/\1/'`; \
-	  mkdir -p "$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales/$$locale"; \
-	  cp -f "$$i" "$(top_builddir)/FileZilla.app/Contents/SharedSupport/locales/$$locale/libfilezilla.mo"; \
+	  mkdir -p "$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales/$$locale"; \
+	  cp -f "$$i" "$(top_builddir)/zing-gui.app/Contents/SharedSupport/locales/$$locale/libfilezilla.mo"; \
 	done
 
 endif

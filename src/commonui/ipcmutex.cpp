@@ -33,7 +33,7 @@ CInterProcessMutex::CInterProcessMutex(t_ipcMutexType mutexType, bool initialLoc
 {
 #ifdef FZ_WINDOWS
 	// Create mutex_
-	hMutex = ::CreateMutex(0, false, fz::sprintf(L"FileZilla 3 Mutex Type %d", mutexType).c_str());
+	hMutex = ::CreateMutex(0, false, fz::sprintf(L"zing-gui Mutex Type %d", mutexType).c_str());
 #else
 	if (!m_instanceCount) {
 		// Open file only if this is the first instance

@@ -188,7 +188,7 @@ std::string CInitializer::GetDefaultsXmlFile()
 		}
 	}
 
-	file = "/etc/filezilla/fzdefaults.xml";
+	file = "/etc/zing-gui/fzdefaults.xml";
 	{
 		struct stat buf{};
 		if (!stat(file.c_str(), &buf)) {
@@ -196,7 +196,7 @@ std::string CInitializer::GetDefaultsXmlFile()
 		}
 	}
 
-	std::string fzdatadir = mkstr(getenv("FZ_DATADIR"));
+	std::string fzdatadir = mkstr(getenv("ZING_GUI_DATADIR"));
 	file = CheckPathForDefaults(fzdatadir, 0, "fzdefaults.xml");
 	if (!file.empty()) {
 		return file;
@@ -205,7 +205,7 @@ std::string CInitializer::GetDefaultsXmlFile()
 	std::string selfPath = fz::to_string(GetOwnExecutableDir());
 	file = CheckPathForDefaults(selfPath, 0, "fzdefaults.xml");
 	if (selfPath.size() > 5 && fz::ends_with(selfPath, std::string("/bin/"))) {
-		file = CheckPathForDefaults(selfPath.substr(0, selfPath.size() - 4), 0, "share/filezilla/fzdefaults.xml");
+		file = CheckPathForDefaults(selfPath.substr(0, selfPath.size() - 4), 0, "share/zing-gui/fzdefaults.xml");
 		if (!file.empty()) {
 			return file;
 		}
@@ -226,7 +226,7 @@ std::string CInitializer::GetDefaultsXmlFile()
 			path += '/';
 		}
 		if (segment.size() > 5 && fz::ends_with(segment, std::string("/bin/"))) {
-			file = CheckPathForDefaults(segment.substr(0, segment.size() - 4), 0, "share/filezilla/fzdefaults.xml");
+			file = CheckPathForDefaults(segment.substr(0, segment.size() - 4), 0, "share/zing-gui/fzdefaults.xml");
 			if (!file.empty()) {
 				return file;
 			}
@@ -311,21 +311,21 @@ std::string TryDirectory( std::string const& env, std::string const& suffix, boo
 
 std::string CInitializer::GetUnadjustedSettingsDir()
 {
-	std::string cfg = TryDirectory("XDG_CONFIG_HOME", "filezilla/", true);
+	std::string cfg = TryDirectory("XDG_CONFIG_HOME", "zing-gui/", true);
 	if (cfg.empty() ) {
-		cfg = TryDirectory("HOME", ".config/filezilla/", true);
+		cfg = TryDirectory("HOME", ".config/zing-gui/", true);
 	}
 	if (cfg.empty() ) {
-		cfg = TryDirectory("HOME", ".filezilla/", true);
+		cfg = TryDirectory("HOME", ".zing-gui/", true);
 	}
 	if (cfg.empty() ) {
-		cfg = TryDirectory("XDG_CONFIG_HOME", "filezilla/", false);
+		cfg = TryDirectory("XDG_CONFIG_HOME", "zing-gui/", false);
 	}
 	if (cfg.empty() ) {
-		cfg = TryDirectory("HOME", ".config/filezilla/", false);
+		cfg = TryDirectory("HOME", ".config/zing-gui/", false);
 	}
 	if (cfg.empty() ) {
-		cfg = TryDirectory("HOME", ".filezilla/", false);
+		cfg = TryDirectory("HOME", ".zing-gui/", false);
 	}
 
 	return cfg;
